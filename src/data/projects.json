@@ -1,0 +1,50 @@
+[
+  {
+    "id": "portfolio",
+    "name": "Portfolio Website",
+    "group": "project",
+    "technologies": ["TypeScript", "React", "TailwindCSS", "Vite", "Bun"],
+    "repo": { "url": "https://github.com/Jersk41/Jersk41.github.io", "public": true },
+    "links": []
+  },
+  {
+    "id": "discord-tts-bot",
+    "name": "Discord TTS Bot",
+    "group": "project",
+    "technologies": ["JavaScript", "Node.js", "Discord.js", "Google TTS API", "ElevenLabs"],
+    "repo": { "url": null, "public": false },
+    "links": [{ "kind": "community", "url": "https://discord.gg/s5GujHGqGM" }]
+  },
+  {
+    "id": "mujawwad-classifier",
+    "name": "Mujawwad Rhythm Classifier",
+    "group": "other",
+    "technologies": ["Python", "Deep Learning", "Machine Learning", "Hugging Face"],
+    "repo": { "url": null, "public": false },
+    "links": [{ "kind": "demo", "url": "https://huggingface.co/spaces/JaparSidik4/Mujawwad-Nagham-Classifier" }]
+  },
+  {
+    "id": "dotfiles",
+    "name": "Dotfiles",
+    "group": "other",
+    "technologies": ["Linux", "Zsh", "Git", "Chezmoi"],
+    "repo": { "url": "https://github.com/Jersk41/dotfiles", "public": false },
+    "links": []
+  },
+  {
+    "id": "grub-theme",
+    "name": "GRUB Theme - VTuber Edition (Airani Iofifteen)",
+    "group": "other",
+    "technologies": ["GRUB", "Linux"],
+    "repo": { "url": null, "public": false },
+    "links": [{ "kind": "page", "url": "https://www.gnome-look.org/p/1760905/" }]
+  },
+  {
+    "id": "boedin-chat-frontend",
+    "name": "Boedin Chat Frontend",
+    "group": "oss",
+    "technologies": ["JavaScript", "React", "TailwindCSS", "Vite", "Node.js", "WebSocket"],
+    "repo": { "url": "https://github.com/Jersk41/boedin-chat-frontend", "public": false },
+    "links": []
+  }
+]

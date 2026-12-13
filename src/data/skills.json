@@ -1,0 +1,8 @@
+{
+  "groups": [
+    { "id": "languages", "items": ["PHP", "JavaScript", "TypeScript", "Python", "SQL"] },
+    { "id": "backend", "items": ["Node.js", "MongoDB"] },
+    { "id": "frontend", "items": ["React", "HTML", "CSS"] },
+    { "id": "tooling", "items": ["Linux", "Git"] }
+  ]
+}

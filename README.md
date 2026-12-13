@@ -1,54 +1,33 @@
-# React + TypeScript + Vite
+# Jersk41.github.io
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Situs portofolio (Vite, React, TypeScript, Tailwind, react-router, Bun). Acuan tampilan: [DESIGN.md](DESIGN.md).
 
-Currently, two official plugins are available:
+## Perintah
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+```
+bun install
+bun run dev            # server pengembangan
+bun run lint
+bun run check:content  # paritas i18n, data proyek, karakter terlarang
+bun run build          # tsc, vite build, lalu prerender rute (scripts/prerender.ts)
+bun run preview        # serve dist/ seperti GitHub Pages (tanpa fallback SPA)
+bun run test:a11y      # audit axe + tautan langsung, butuh build lebih dulu
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+`test:a11y` memakai Chromium milik Playwright. Jika sudah ada peramban lain: `PW_CHROMIUM=/jalur/ke/chrome bun run test:a11y`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Struktur
 
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
-```
+- `src/i18n/en.json`, `id.json`: semua teks antarmuka. Kedua berkas harus punya kunci yang sama.
+- `src/content/case-studies/{en,id}/<slug>.md`: studi kasus per bahasa (front matter: `title`, `summary`, `order`). Jika satu bahasa belum ada, halaman menampilkan bahasa lain dengan catatan.
+- `src/data/projects.json`: data proyek netral bahasa, termasuk `repo.public`. Tautan repo hanya aktif bila `public` bernilai `true` dan `url` terisi.
+- `src/data/projects.en.json`, `projects.id.json`: teks per bahasa. Nilai `null` menampilkan penanda "teks menunggu".
+- `src/data/skills.json`, `contacts.json`: keahlian (dikelompokkan, dikaitkan ke proyek lewat teknologi) dan kontak.
+
+## Rute
+
+Bahasa Inggris di akar (`/`, `/projects/`), Indonesia di `/id` (`/id/projects/`). Build menulis `index.html` per rute dengan `<html lang>`, kanonik, dan `hreflang`; path yang tidak dikenal memakai `404.html`.
+
+## Deploy
+
+Push ke `main` menjalankan `.github/workflows/deploy.yml` (GitHub Pages lewat Actions). CI (`ci.yml`) berjalan di pull request.
