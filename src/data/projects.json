@@ -1,0 +1,114 @@
+[
+  {
+    "id": "siap",
+    "name": "SIAP",
+    "group": "cmcentre",
+    "technologies": [
+      "Laravel",
+      "PostgreSQL",
+      "Docker Swarm"
+    ],
+    "repo": null,
+    "links": []
+  },
+  {
+    "id": "disfo",
+    "name": "Disfo",
+    "group": "cmcentre",
+    "technologies": [
+      "Go",
+      "Redis",
+      "Docker Swarm"
+    ],
+    "repo": null,
+    "links": []
+  },
+  {
+    "id": "wavy-wabi",
+    "name": "Wavy and Wabi",
+    "group": "cmcentre",
+    "technologies": [
+      "Laravel",
+      "WhatsApp Cloud API",
+      "Node.js",
+      "Baileys"
+    ],
+    "repo": null,
+    "links": []
+  },
+  {
+    "id": "psikotes",
+    "name": "Psikotes",
+    "group": "cmcentre",
+    "technologies": [
+      "Traefik",
+      "Redis",
+      "OpenTelemetry"
+    ],
+    "repo": null,
+    "links": []
+  },
+  {
+    "id": "observability-stack-demo",
+    "name": "observability-stack-demo",
+    "group": "own",
+    "technologies": [],
+    "repo": {
+      "url": "https://github.com/Jersk41/observability-stack-demo",
+      "status": "public"
+    },
+    "links": []
+  },
+  {
+    "id": "docker-swarm-mcp",
+    "name": "docker-swarm-mcp",
+    "group": "own",
+    "technologies": [],
+    "repo": {
+      "url": null,
+      "status": "private"
+    },
+    "links": []
+  },
+  {
+    "id": "personal-hub",
+    "name": "personal-hub",
+    "group": "own",
+    "technologies": [],
+    "repo": {
+      "url": null,
+      "status": "private"
+    },
+    "links": []
+  },
+  {
+    "id": "ai-discord-bot",
+    "name": "ai-discord-bot",
+    "group": "other",
+    "technologies": [],
+    "repo": {
+      "url": null,
+      "status": "unknown"
+    },
+    "links": []
+  },
+  {
+    "id": "podomoro",
+    "name": "Podomoro",
+    "group": "other",
+    "technologies": [],
+    "repo": {
+      "url": null,
+      "status": "unknown"
+    },
+    "links": []
+  },
+  {
+    "id": "grub-theme",
+    "name": "GRUB-Theme",
+    "group": "oss",
+    "technologies": [],
+    "repo": null,
+    "links": []
+  }
+]

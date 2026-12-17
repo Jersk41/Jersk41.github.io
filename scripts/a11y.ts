@@ -1,0 +1,124 @@
+// Simple accessibility and deep-link audit against the built site (dist/), served like GitHub Pages.
+// Needs: bun run build first. Browser: playwright's chromium, or PW_CHROMIUM=/path/to/chrome.
+import { spawn } from "node:child_process";
+import { readdirSync } from "node:fs";
+import { join } from "node:path";
+import { chromium } from "playwright";
+import AxeBuilder from "@axe-core/playwright";
+import { allRoutes } from "../src/lib/routes";
+
+const PORT = 4173;
+const base = `http://localhost:${PORT}`;
+
+const slugs = [...new Set(["en", "id"].flatMap((l) => readdirSync(join(import.meta.dir, "..", "src/content/case-studies", l)).map((f) => f.replace(/\.md$/, ""))))];
+const routes = allRoutes(slugs);
+
+const server = spawn("node", ["scripts/serve-dist.mjs"], { env: { ...process.env, PORT: String(PORT) }, stdio: "ignore" });
+const failures: string[] = [];
+const pending: string[] = [];
+const fail = (m: string) => failures.push(m);
+
+async function waitUp() {
+  for (let i = 0; i < 50; i++) {
+    try {
+      await fetch(base + "/");
+      return;
+    } catch {
+      await new Promise((r) => setTimeout(r, 100));
+    }
+  }
+  throw new Error("static server did not start");
+}
+
+try {
+  await waitUp();
+  const sm = await (await fetch(base + "/sitemap.xml")).text();
+  if (!sm.includes("https://japarsidik.my.id/id/projects/") || sm.includes("github.io")) fail("sitemap.xml missing routes or has wrong domain");
+  if (!(await (await fetch(base + "/robots.txt")).text()).includes("https://japarsidik.my.id/sitemap.xml")) fail("robots.txt does not point at the sitemap");
+  const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined, args: ["--no-sandbox"] });
+  for (const viewport of [{ width: 360, height: 740 }, { width: 1280, height: 800 }]) {
+    const ctx = await browser.newContext({ viewport, locale: "en-US" });
+    const page = await ctx.newPage();
+    const consoleErrors: string[] = [];
+    let expect404 = false;
+    page.on("console", (m) => m.type() === "error" && !expect404 && consoleErrors.push(m.text()));
+    page.on("pageerror", (e) => consoleErrors.push(String(e)));
+
+    for (const r of routes) {
+      const tag = `${r.path} @${viewport.width}`;
+      const res = await page.goto(base + r.path, { waitUntil: "networkidle" });
+      if (res?.status() !== 200) fail(`${tag}: direct visit returned ${res?.status()}`);
+      const res2 = await page.reload({ waitUntil: "networkidle" });
+      if (res2?.status() !== 200) fail(`${tag}: reload returned ${res2?.status()}`);
+
+      if ((await page.locator("h1").count()) !== 1) fail(`${tag}: expected exactly one h1`);
+      if ((await page.locator("html").getAttribute("lang")) !== r.lang) fail(`${tag}: wrong <html lang>`);
+      const hreflangs = await page.locator('link[rel="alternate"][hreflang]').evaluateAll((els) => els.map((e) => e.getAttribute("hreflang")).sort());
+      if (hreflangs.join() !== "en,id,x-default") fail(`${tag}: hreflang set is ${hreflangs.join()}`);
+      if ((await page.locator('link[rel="canonical"]').count()) !== 1) fail(`${tag}: need exactly one canonical`);
+      const pend = await page.locator("[data-pending]").allTextContents();
+      if (pend.length === 0 && r.page !== "contact") fail(`${tag}: no pending marker found`);
+      if (viewport.width === 1280) pending.push(...pend.map((x) => `${r.path} ${x}`));
+      if (await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) fail(`${tag}: horizontal overflow`);
+
+      const heads = await page.locator("h1,h2,h3").evaluateAll((els) => els.map((e) => Number(e.tagName[1])));
+      heads.forEach((h, i) => i > 0 && h - heads[i - 1] > 1 && fail(`${tag}: heading level jumps ${heads[i - 1]} to ${h}`));
+
+      const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+      for (const v of axe.violations) fail(`${tag}: axe ${v.id} (${v.impact}) on ${v.nodes.length} node(s): ${v.nodes[0]?.target.join(" ")}`);
+    }
+
+    // Unknown paths: 404 status, not-found page, no canonical
+    expect404 = true;
+    for (const p of ["/nope/", "/id/nope/", "/case-studies/missing/"]) {
+      const res = await page.goto(base + p, { waitUntil: "networkidle" });
+      if (res?.status() !== 404) fail(`${p}: expected 404, got ${res?.status()}`);
+      if ((await page.locator("h1").count()) !== 1) fail(`${p}: not-found page has no h1`);
+    }
+
+    expect404 = false;
+    // Language switch keeps the page and works from the nav
+    await page.goto(base + "/projects/", { waitUntil: "networkidle" });
+    await page.locator('header a[hreflang="id"]').click();
+    await page.waitForURL(/\/id\/projects\/?$/);
+    await page.waitForFunction(() => document.documentElement.lang === "id", null, { timeout: 5000 }).catch(() => fail(`language switch did not set lang=id @${viewport.width}`));
+
+    // Private repos: marker shown, never a link
+    await page.goto(base + "/projects/", { waitUntil: "networkidle" });
+    if ((await page.locator("[data-repo-private]").count()) < 2) fail("private repo marker missing");
+    for (const name of ["docker-swarm-mcp", "personal-hub"]) {
+      if ((await page.locator(`a[href*="${name}"]`).count()) !== 0) fail(`link to private repo ${name} is active`);
+    }
+
+    // Case study order on the projects page: cmcentre first
+    const order = await page.locator("main h3").allTextContents();
+    if (order.slice(0, 4).join("|") !== "SIAP|Disfo|Wavy and Wabi|Psikotes") fail(`cmcentre order wrong: ${order.slice(0, 4).join("|")}`);
+
+    // Keyboard focus is visible on first tab stop
+    await page.goto(base + "/", { waitUntil: "networkidle" });
+    await page.keyboard.press("Tab");
+    const outline = await page.evaluate(() => getComputedStyle(document.activeElement!).outlineStyle);
+    if (outline === "none") fail("focused element has no outline");
+
+    // Browser language suggests, never redirects
+    const idCtx = await browser.newContext({ viewport, locale: "id-ID" });
+    const idPage = await idCtx.newPage();
+    await idPage.goto(base + "/projects/", { waitUntil: "networkidle" });
+    if (new URL(idPage.url()).pathname !== "/projects/") fail("browser language forced a redirect");
+    if ((await idPage.locator('a[hreflang="id"]').count()) < 2) fail("no language suggestion shown for id browser");
+    await idCtx.close();
+
+    if (consoleErrors.length) fail(`console errors @${viewport.width}: ${[...new Set(consoleErrors)].join(" | ")}`);
+    await ctx.close();
+  }
+  await browser.close();
+} finally {
+  server.kill();
+}
+
+if (failures.length) {
+  console.error(failures.join("\n"));
+  process.exit(1);
+}
+if (process.env.PENDING_OUT) await Bun.write(process.env.PENDING_OUT, pending.join("\n"));
+console.log(`a11y: ${routes.length} routes x 2 viewports ok`);

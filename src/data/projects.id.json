@@ -1,0 +1,55 @@
+{
+  "siap": {
+    "summary": "Platform administrasi sekolah: SDM, absensi, dan keuangan dengan satu akun login.",
+    "role": "kontributor di semua modul; penanggung jawab multi-tenancy dan SSO.",
+    "points": [
+      "Registrasi dan provisioning tenant, database terpisah per tenant",
+      "Perbaikan kebocoran state antar tenant di Laravel Octane",
+      "Migrasi MySQL ke PostgreSQL di tiga aplikasi"
+    ]
+  },
+  "disfo": {
+    "summary": "Digital signage untuk ekosistem SIAP, sudah berjalan.",
+    "role": "penulis tunggal service; membuat juga modul pengelolanya.",
+    "points": [
+      "Registrasi perangkat dengan kode sekali pakai, sesi bisa dicabut",
+      "Endpoint ringkasan data dari SDM, absensi, dan keuangan",
+      "CI, image, dan stack deploy sendiri"
+    ]
+  },
+  "wavy-wabi": {
+    "name": "Wavy dan Wabi",
+    "summary": "Dua produk otomasi WhatsApp.",
+    "role": "pengembang utama Wavy; pembuat MVP Wabi, dilanjutkan bersama tim.",
+    "points": [
+      "Mesin alur balasan bercabang",
+      "Inbox dan broadcast"
+    ]
+  },
+  "psikotes": {
+    "summary": "Platform tes psikologi online.",
+    "role": "kontributor kecil.",
+    "points": [
+      "Routing otomatis untuk domain tenant",
+      "Instrumentasi OpenTelemetry"
+    ]
+  },
+  "observability-stack-demo": {
+    "summary": null
+  },
+  "docker-swarm-mcp": {
+    "summary": null
+  },
+  "personal-hub": {
+    "summary": null
+  },
+  "ai-discord-bot": {
+    "summary": null
+  },
+  "podomoro": {
+    "summary": null
+  },
+  "grub-theme": {
+    "summary": null
+  }
+}

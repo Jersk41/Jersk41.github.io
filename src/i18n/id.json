@@ -1,0 +1,114 @@
+{
+  "site": {
+    "name": "Japar Sidik"
+  },
+  "a11y": {
+    "skip": "Lewati ke konten",
+    "mainNav": "Navigasi utama",
+    "language": "Bahasa",
+    "newTab": "terbuka di tab baru",
+    "dismiss": "Tutup"
+  },
+  "nav": {
+    "home": "Beranda",
+    "caseStudies": "Studi kasus",
+    "projects": "Proyek",
+    "skills": "Keahlian",
+    "contact": "Kontak",
+    "about": "Tentang"
+  },
+  "lang": {
+    "en": "English",
+    "id": "Bahasa Indonesia",
+    "suggest": "Situs ini juga tersedia dalam Bahasa Indonesia."
+  },
+  "pending": {
+    "prefix": "Teks menunggu"
+  },
+  "home": {
+    "cases": "Studi kasus",
+    "projects": "Proyek",
+    "contact": "Kontak",
+    "allCases": "Semua studi kasus",
+    "allProjects": "Semua proyek",
+    "hint": {
+      "role": "baris peran",
+      "summary": "ringkasan profil"
+    }
+  },
+  "cases": {
+    "title": "Studi kasus",
+    "hint": {
+      "intro": "pengantar studi kasus",
+      "title": "judul studi kasus",
+      "summary": "ringkasan studi kasus"
+    },
+    "untitled": "Studi kasus (judul menunggu)",
+    "fallback": "Studi kasus ini belum tersedia dalam Bahasa Indonesia. Menampilkan versi bahasa Inggris.",
+    "back": "Semua studi kasus",
+    "slug": "Slug"
+  },
+  "projects": {
+    "title": "Proyek",
+    "other": "Proyek lain dan open source",
+    "oss": "Kontribusi open source",
+    "hint": {
+      "intro": "pengantar proyek",
+      "otherIntro": "pengantar proyek lain",
+      "summary": "ringkasan satu kalimat",
+      "tech": "teknologi",
+      "repoStatus": "publik atau privat"
+    },
+    "repo": "Repositori",
+    "technologies": "Teknologi",
+    "link": {
+      "demo": "Demo",
+      "page": "Halaman",
+      "community": "Server komunitas"
+    },
+    "cmcentre": "cmcentre",
+    "own": "Repositori",
+    "role": "Peran",
+    "repoPrivate": "Repositori privat",
+    "repoUnknown": "Status repositori"
+  },
+  "skills": {
+    "title": "Keahlian",
+    "hint": {
+      "intro": "pengantar keahlian",
+      "evidence": "bukti"
+    },
+    "usedIn": "Dipakai di",
+    "group": {
+      "backend": "Backend",
+      "data": "Data",
+      "platform": "Platform dan infrastruktur",
+      "observability": "Observability",
+      "integrations": "Integrasi"
+    },
+    "seeCase": "Studi kasus"
+  },
+  "contact": {
+    "title": "Kontak",
+    "hint": {
+      "intro": "pengantar kontak"
+    },
+    "method": {
+      "email": "Email",
+      "github": "GitHub",
+      "linkedin": "LinkedIn"
+    }
+  },
+  "notFound": {
+    "title": "Halaman tidak ditemukan",
+    "text": "Tidak ada halaman di alamat ini.",
+    "home": "Kembali ke beranda"
+  },
+  "footer": {
+    "source": "Kode sumber"
+  },
+  "about": {
+    "title": "Tentang",
+    "intro": "teks halaman tentang"
+  }
+}
