@@ -12,7 +12,7 @@ export function Home() {
   const lang = useLang();
   const t = useT();
   usePageHead(t("site.name"));
-  const featured = byGroup("project");
+  const featured = byGroup("cmcentre");
 
   return (
     <div className="stack-section">

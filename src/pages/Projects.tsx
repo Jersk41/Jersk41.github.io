@@ -20,9 +20,17 @@ export function Projects() {
         </p>
       </section>
 
-      <Panel title={t("projects.title")}>
+      <Panel title={t("projects.cmcentre")}>
         <ul>
-          {byGroup("project").map((p) => (
+          {byGroup("cmcentre").map((p) => (
+            <ProjectRow key={p.id} project={p} />
+          ))}
+        </ul>
+      </Panel>
+
+      <Panel title={t("projects.own")}>
+        <ul>
+          {byGroup("own").map((p) => (
             <ProjectRow key={p.id} project={p} />
           ))}
         </ul>
@@ -32,9 +40,6 @@ export function Projects() {
         <h2 id="other-title" className="text-h3">
           {t("projects.other")}
         </h2>
-        <p className="mt-3 prose-cs">
-          <Pending hint={t("projects.hint.otherIntro")} />
-        </p>
         <div className="mt-6 space-y-6">
           <Panel title={t("projects.other")} level={3}>
             <ul>

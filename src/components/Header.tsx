@@ -2,7 +2,7 @@ import { Link, NavLink, useLocation } from "react-router";
 import { useLang, useT } from "../i18n";
 import { LANGS, pagePath, switchLangPath, type PageKey } from "../lib/routes";
 
-const ITEMS: PageKey[] = ["caseStudies", "projects", "skills", "contact"];
+const ITEMS: PageKey[] = ["caseStudies", "projects", "skills", "about", "contact"];
 const linkCls = "touch px-2 text-caption text-muted hover:text-fg aria-[current=page]:text-fg";
 
 export function Header() {

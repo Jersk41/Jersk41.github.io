@@ -47,6 +47,7 @@ Aturan:
 
 - Panel: latar surface, bingkai border 1px, sudut 6px, tanpa bayangan. Judul panel berupa label mono kecil berwarna text-muted di bagian atas.
 - Baris proyek: nama, satu kalimat masalah, deretan penanda teknologi, tautan repo. Daftar vertikal, bukan kisi kartu bergambar ikon.
+- Baris proyek cmcentre memakai urutan: nama, satu kalimat tentang produk, peran, poin utama, penanda teknologi. Repo privat ditandai dan tanpa tautan.
 - Penanda teknologi: teks mono 13px dengan bingkai tipis, tanpa warna latar mencolok.
 - Ubin angka: angka besar bertipe mono, label kecil di bawahnya. Hanya untuk angka yang benar dan bisa dibuktikan. Jangan pernah mengarang angka.
 - Blok kode: latar surface, bingkai border, mono 13px, bisa digulir horizontal.
@@ -101,3 +102,4 @@ Teks adalah bagian terpenting dari situs ini dan paling mudah terdengar seperti 
 - Hormati klaim yang disepakati: "merancang deployment", bukan "membangun cluster"; "memperluas fondasi observability", bukan "membangun dari nol".
 - Tanpa nama perusahaan klien, nama rekan, host, atau alamat IP.
 - Teks contoh atau pengisi tidak boleh dikirim ke produksi. Tandai dengan jelas saat masih penanda.
+- Kalimat yang tidak memuat detail yang hanya diketahui pelakunya belum selesai ditulis.

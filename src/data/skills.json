@@ -1,8 +1,67 @@
 {
   "groups": [
-    { "id": "languages", "items": ["PHP", "JavaScript", "TypeScript", "Python", "SQL"] },
-    { "id": "backend", "items": ["Node.js", "MongoDB"] },
-    { "id": "frontend", "items": ["React", "HTML", "CSS"] },
-    { "id": "tooling", "items": ["Linux", "Git"] }
+    {
+      "id": "backend",
+      "items": [
+        {
+          "name": "Laravel"
+        },
+        {
+          "name": "Go"
+        },
+        {
+          "name": "Node.js"
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "items": [
+        {
+          "name": "PostgreSQL"
+        },
+        {
+          "name": "Redis"
+        }
+      ]
+    },
+    {
+      "id": "platform",
+      "items": [
+        {
+          "name": "Docker Swarm"
+        },
+        {
+          "name": "Traefik"
+        },
+        {
+          "name": "Ansible",
+          "caseStudy": "infrastructure"
+        },
+        {
+          "name": "MinIO",
+          "caseStudy": "infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "observability",
+      "items": [
+        {
+          "name": "OpenTelemetry"
+        }
+      ]
+    },
+    {
+      "id": "integrations",
+      "items": [
+        {
+          "name": "WhatsApp Cloud API"
+        },
+        {
+          "name": "Baileys"
+        }
+      ]
+    }
   ]
 }

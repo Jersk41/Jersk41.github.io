@@ -2,9 +2,9 @@
 export type Lang = "en" | "id";
 export const LANGS: Lang[] = ["en", "id"];
 export const DEFAULT_LANG: Lang = "en";
-export const SITE_URL = "https://jersk41.github.io";
+export const SITE_URL = "https://japarsidik.my.id";
 
-export type PageKey = "home" | "caseStudies" | "caseStudy" | "projects" | "skills" | "contact";
+export type PageKey = "home" | "caseStudies" | "caseStudy" | "projects" | "skills" | "about" | "contact";
 
 const SEGMENT: Record<PageKey, string> = {
   home: "",
@@ -12,6 +12,7 @@ const SEGMENT: Record<PageKey, string> = {
   caseStudy: "case-studies",
   projects: "projects",
   skills: "skills",
+  about: "about",
   contact: "contact",
 };
 
@@ -53,7 +54,7 @@ export interface RouteEntry {
 export function allRoutes(slugs: string[]): RouteEntry[] {
   const out: RouteEntry[] = [];
   for (const lang of LANGS) {
-    for (const page of ["home", "caseStudies", "projects", "skills", "contact"] as PageKey[]) {
+    for (const page of ["home", "caseStudies", "projects", "skills", "about", "contact"] as PageKey[]) {
       out.push({ lang, page, path: pagePath(lang, page) });
     }
     for (const slug of slugs) {

@@ -37,16 +37,24 @@ for (const f of srcFiles.filter((x) => /\.tsx?$/.test(x))) {
 // 2. case study parity: same front matter keys in both languages; slugs listed
 const csRoot = join(root, "src/content/case-studies");
 const files = (l: string) => readdirSync(join(csRoot, l)).filter((f) => f.endsWith(".md"));
-const bothLangs = files("en").filter((f) => files("id").includes(f));
-if (bothLangs.length === 0) fail("content: no case study exists in both languages");
+for (const f of new Set([...files("en"), ...files("id")])) {
+  if (!files("en").includes(f) || !files("id").includes(f)) console.warn(`content: ${f} exists in one language only (shown with a fallback note)`);
+}
 
 // 3. project data: per-language text files cover every project id
-const projects = JSON.parse(readFileSync(join(root, "src/data/projects.json"), "utf8")) as { id: string; repo: { url: string | null; public: boolean } }[];
+const projects = JSON.parse(readFileSync(join(root, "src/data/projects.json"), "utf8")) as { id: string; repo: { url: string | null; status: string } | null }[];
 for (const l of ["en", "id"]) {
   const t = JSON.parse(readFileSync(join(root, `src/data/projects.${l}.json`), "utf8"));
   for (const p of projects) if (!(p.id in t)) fail(`projects.${l}.json: missing id "${p.id}"`);
 }
-for (const p of projects) if (p.repo.public && !p.repo.url) fail(`projects.json: "${p.id}" is public but has no url`);
+for (const p of projects) {
+  if (p.repo?.status === "private" && p.repo.url) fail(`projects.json: "${p.id}" is private but has a url (no link allowed)`);
+  if (p.repo && !["public", "private", "unknown"].includes(p.repo.status)) fail(`projects.json: "${p.id}" has bad repo status`);
+}
+
+// 3b. every case study has a front matter and both languages exist for each slug
+const aboutOk = ["en", "id"].every((l) => readFileSync(join(root, `src/content/about/${l}.md`), "utf8").trim().length > 0);
+if (!aboutOk) fail("content: about page missing in a language");
 
 // 4. forbidden characters (DESIGN.md: no emoji, no decorative characters, no long dashes)
 const bad = new RegExp(

@@ -6,6 +6,7 @@ import { CaseStudies } from "./pages/CaseStudies";
 import { CaseStudyPage } from "./pages/CaseStudyPage";
 import { Projects } from "./pages/Projects";
 import { Skills } from "./pages/Skills";
+import { About } from "./pages/About";
 import { Contact } from "./pages/Contact";
 import { NotFound } from "./pages/NotFound";
 
@@ -20,6 +21,7 @@ export default function App() {
           <Route path="case-studies/:slug" element={<CaseStudyPage />} />
           <Route path="projects" element={<Projects />} />
           <Route path="skills" element={<Skills />} />
+          <Route path="about" element={<About />} />
           <Route path="contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Route>

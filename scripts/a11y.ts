@@ -9,11 +9,13 @@ import { allRoutes } from "../src/lib/routes";
 
 const PORT = 4173;
 const base = `http://localhost:${PORT}`;
+
 const slugs = [...new Set(["en", "id"].flatMap((l) => readdirSync(join(import.meta.dir, "..", "src/content/case-studies", l)).map((f) => f.replace(/\.md$/, ""))))];
 const routes = allRoutes(slugs);
 
 const server = spawn("node", ["scripts/serve-dist.mjs"], { env: { ...process.env, PORT: String(PORT) }, stdio: "ignore" });
 const failures: string[] = [];
+const pending: string[] = [];
 const fail = (m: string) => failures.push(m);
 
 async function waitUp() {
@@ -30,6 +32,9 @@ async function waitUp() {
 
 try {
   await waitUp();
+  const sm = await (await fetch(base + "/sitemap.xml")).text();
+  if (!sm.includes("https://japarsidik.my.id/id/projects/") || sm.includes("github.io")) fail("sitemap.xml missing routes or has wrong domain");
+  if (!(await (await fetch(base + "/robots.txt")).text()).includes("https://japarsidik.my.id/sitemap.xml")) fail("robots.txt does not point at the sitemap");
   const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined, args: ["--no-sandbox"] });
   for (const viewport of [{ width: 360, height: 740 }, { width: 1280, height: 800 }]) {
     const ctx = await browser.newContext({ viewport, locale: "en-US" });
@@ -51,7 +56,9 @@ try {
       const hreflangs = await page.locator('link[rel="alternate"][hreflang]').evaluateAll((els) => els.map((e) => e.getAttribute("hreflang")).sort());
       if (hreflangs.join() !== "en,id,x-default") fail(`${tag}: hreflang set is ${hreflangs.join()}`);
       if ((await page.locator('link[rel="canonical"]').count()) !== 1) fail(`${tag}: need exactly one canonical`);
-      if ((await page.locator("[data-pending]").count()) === 0 && r.page !== "contact") fail(`${tag}: no pending marker found`);
+      const pend = await page.locator("[data-pending]").allTextContents();
+      if (pend.length === 0 && r.page !== "contact") fail(`${tag}: no pending marker found`);
+      if (viewport.width === 1280) pending.push(...pend.map((x) => `${r.path} ${x}`));
       if (await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) fail(`${tag}: horizontal overflow`);
 
       const heads = await page.locator("h1,h2,h3").evaluateAll((els) => els.map((e) => Number(e.tagName[1])));
@@ -76,14 +83,16 @@ try {
     await page.waitForURL(/\/id\/projects\/?$/);
     await page.waitForFunction(() => document.documentElement.lang === "id", null, { timeout: 5000 }).catch(() => fail(`language switch did not set lang=id @${viewport.width}`));
 
-    // Fallback note: case-study-b exists only in English
-    await page.goto(base + "/id/case-studies/case-study-b/", { waitUntil: "networkidle" });
-    if ((await page.locator("[data-fallback-note]").count()) !== 1) fail("missing fallback note for case-study-b in id");
-
-    // Private repos must not be links
+    // Private repos: marker shown, never a link
     await page.goto(base + "/projects/", { waitUntil: "networkidle" });
-    if ((await page.locator("[data-repo-unavailable]").count()) === 0) fail("no unavailable-repo marker rendered");
-    if ((await page.locator('a[href$="/dotfiles"]').count()) !== 0) fail("link to non-public repo is active");
+    if ((await page.locator("[data-repo-private]").count()) < 2) fail("private repo marker missing");
+    for (const name of ["docker-swarm-mcp", "personal-hub"]) {
+      if ((await page.locator(`a[href*="${name}"]`).count()) !== 0) fail(`link to private repo ${name} is active`);
+    }
+
+    // Case study order on the projects page: cmcentre first
+    const order = await page.locator("main h3").allTextContents();
+    if (order.slice(0, 4).join("|") !== "SIAP|Disfo|Wavy and Wabi|Psikotes") fail(`cmcentre order wrong: ${order.slice(0, 4).join("|")}`);
 
     // Keyboard focus is visible on first tab stop
     await page.goto(base + "/", { waitUntil: "networkidle" });
@@ -111,4 +120,5 @@ if (failures.length) {
   console.error(failures.join("\n"));
   process.exit(1);
 }
+if (process.env.PENDING_OUT) await Bun.write(process.env.PENDING_OUT, pending.join("\n"));
 console.log(`a11y: ${routes.length} routes x 2 viewports ok`);

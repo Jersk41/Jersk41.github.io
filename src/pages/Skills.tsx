@@ -3,7 +3,7 @@ import { useLang, useT } from "../i18n";
 import { usePageHead } from "../lib/usePageHead";
 import { pagePath } from "../lib/routes";
 import skills from "../data/skills.json";
-import { projects } from "../data/projects";
+import { projects, projectText } from "../data/projects";
 import { Panel } from "../components/Panel";
 import { Pending } from "../components/Pending";
 
@@ -29,19 +29,27 @@ export function Skills() {
         {skills.groups.map((g) => (
           <Panel key={g.id} title={t(`skills.group.${g.id}`)}>
             <ul>
-              {g.items.map((name) => {
+              {g.items.map(({ name, caseStudy }: { name: string; caseStudy?: string }) => {
                 const related = usedIn(name);
                 return (
                   <li key={name} className="border-t border-line py-3 first:border-t-0 first:pt-0 last:pb-0">
                     <h3 className="font-mono text-body">{name}</h3>
                     <p className="mt-1 text-caption text-muted">
-                      {related.length > 0 ? (
+                      {related.length > 0 || caseStudy ? (
                         <>
                           {t("skills.usedIn")}:{" "}
+                          {caseStudy && (
+                            <span>
+                              <Link className="underline underline-offset-4" to={pagePath(lang, "caseStudy", caseStudy)}>
+                                {t("skills.seeCase")}
+                              </Link>
+                              {related.length > 0 && ", "}
+                            </span>
+                          )}
                           {related.map((p, i) => (
                             <span key={p.id}>
                               {i > 0 && ", "}
-                              <Link className="underline underline-offset-4" to={`${pagePath(lang, "projects")}${p.group === "project" ? "" : "#other"}`}>{p.name}</Link>
+                              <Link className="underline underline-offset-4" to={`${pagePath(lang, "projects")}${p.group === "other" || p.group === "oss" ? "#other" : ""}`}>{projectText(lang, p.id).name ?? p.name}</Link>
                             </span>
                           ))}
                         </>
@@ -55,9 +63,6 @@ export function Skills() {
             </ul>
           </Panel>
         ))}
-        <Panel title={t("skills.hint.groups")}>
-          <Pending hint={t("skills.hint.groups")} />
-        </Panel>
       </div>
     </div>
   );

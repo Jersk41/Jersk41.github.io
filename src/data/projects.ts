@@ -3,21 +3,26 @@ import en from "./projects.en.json";
 import id from "./projects.id.json";
 import type { Lang } from "../lib/routes";
 
-export type ProjectGroup = "project" | "other" | "oss";
+export type ProjectGroup = "cmcentre" | "own" | "other" | "oss";
+export type RepoStatus = "public" | "private" | "unknown";
 export interface Project {
   id: string;
   name: string;
   group: ProjectGroup;
   technologies: string[];
-  repo: { url: string | null; public: boolean };
+  /** null = no repository line is shown at all. */
+  repo: { url: string | null; status: RepoStatus } | null;
   links: { kind: "demo" | "page" | "community"; url: string }[];
 }
+/** null or missing fields render a "text pending" marker. */
 export interface ProjectText {
-  problem: string | null;
-  contribution?: string | null;
+  name?: string;
+  summary?: string | null;
+  role?: string | null;
+  points?: string[] | null;
 }
 
 export const projects = base as Project[];
-const texts: Record<Lang, Record<string, ProjectText>> = { en, id };
-export const projectText = (lang: Lang, id: string): ProjectText => texts[lang][id] ?? { problem: null };
+const texts = { en, id } as Record<Lang, Record<string, ProjectText>>;
+export const projectText = (lang: Lang, id: string): ProjectText => texts[lang][id] ?? {};
 export const byGroup = (...g: ProjectGroup[]) => projects.filter((p) => g.includes(p.group));

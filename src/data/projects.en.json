@@ -1,21 +1,55 @@
 {
-  "portfolio": {
-    "problem": null
+  "siap": {
+    "summary": "School administration platform: HR, attendance, and finance behind a single login.",
+    "role": "contributor to every module; responsible for multi-tenancy and SSO.",
+    "points": [
+      "Tenant registration and provisioning, with a separate database per tenant",
+      "Fixed state leaking between tenants under Laravel Octane",
+      "Moved three applications from MySQL to PostgreSQL"
+    ]
   },
-  "discord-tts-bot": {
-    "problem": null
+  "disfo": {
+    "summary": "Digital signage for the SIAP ecosystem, running today.",
+    "role": "sole author of the service; also built its management module.",
+    "points": [
+      "Device registration with one-time codes, revocable sessions",
+      "Summary data endpoints in HR, attendance, and finance",
+      "Own CI, image, and deploy stack"
+    ]
   },
-  "mujawwad-classifier": {
-    "problem": null
+  "wavy-wabi": {
+    "name": "Wavy and Wabi",
+    "summary": "Two WhatsApp automation products.",
+    "role": "main developer of Wavy; built the Wabi MVP, continued with the team.",
+    "points": [
+      "Branching reply-flow engine",
+      "Inbox and broadcasts"
+    ]
   },
-  "dotfiles": {
-    "problem": null
+  "psikotes": {
+    "summary": "Online psychological testing platform.",
+    "role": "minor contributor.",
+    "points": [
+      "Automatic routing for tenant domains",
+      "OpenTelemetry instrumentation"
+    ]
+  },
+  "observability-stack-demo": {
+    "summary": null
+  },
+  "docker-swarm-mcp": {
+    "summary": null
+  },
+  "personal-hub": {
+    "summary": null
+  },
+  "ai-discord-bot": {
+    "summary": null
+  },
+  "podomoro": {
+    "summary": null
   },
   "grub-theme": {
-    "problem": null
-  },
-  "boedin-chat-frontend": {
-    "problem": null,
-    "contribution": null
+    "summary": null
   }
 }

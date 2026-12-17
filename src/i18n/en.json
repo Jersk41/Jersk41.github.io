@@ -1,5 +1,7 @@
 {
-  "site": { "name": "Japar Sidik" },
+  "site": {
+    "name": "Japar Sidik"
+  },
   "a11y": {
     "skip": "Skip to content",
     "mainNav": "Main navigation",
@@ -12,25 +14,35 @@
     "caseStudies": "Case studies",
     "projects": "Projects",
     "skills": "Skills",
-    "contact": "Contact"
+    "contact": "Contact",
+    "about": "About"
   },
   "lang": {
     "en": "English",
     "id": "Bahasa Indonesia",
     "suggest": "This site is also available in English."
   },
-  "pending": { "prefix": "Text pending" },
+  "pending": {
+    "prefix": "Text pending"
+  },
   "home": {
     "cases": "Case studies",
     "projects": "Projects",
     "contact": "Contact",
     "allCases": "All case studies",
     "allProjects": "All projects",
-    "hint": { "role": "role line", "summary": "profile summary" }
+    "hint": {
+      "role": "role line",
+      "summary": "profile summary"
+    }
   },
   "cases": {
     "title": "Case studies",
-    "hint": { "intro": "case studies introduction", "title": "case study title", "summary": "case study summary" },
+    "hint": {
+      "intro": "case studies introduction",
+      "title": "case study title",
+      "summary": "case study summary"
+    },
     "untitled": "Case study (title pending)",
     "fallback": "This case study is not available in English yet. Showing the Indonesian version.",
     "back": "All case studies",
@@ -40,32 +52,63 @@
     "title": "Projects",
     "other": "Other projects and open source",
     "oss": "Open source contributions",
-    "hint": { "intro": "projects introduction", "problem": "one-sentence problem", "contribution": "contribution description", "otherIntro": "other projects introduction" },
+    "hint": {
+      "intro": "projects introduction",
+      "otherIntro": "other projects introduction",
+      "summary": "one-sentence summary",
+      "tech": "technologies",
+      "repoStatus": "public or private"
+    },
     "repo": "Repository",
-    "repoUnavailable": "Repository not available",
     "technologies": "Technologies",
-    "link": { "demo": "Demo", "page": "Page", "community": "Community server" }
+    "link": {
+      "demo": "Demo",
+      "page": "Page",
+      "community": "Community server"
+    },
+    "cmcentre": "cmcentre",
+    "own": "Repositories",
+    "role": "Role",
+    "repoPrivate": "Private repository",
+    "repoUnknown": "Repository status"
   },
   "skills": {
     "title": "Skills",
-    "hint": { "intro": "skills introduction", "evidence": "evidence", "groups": "platform and DevOps skills" },
+    "hint": {
+      "intro": "skills introduction",
+      "evidence": "evidence"
+    },
     "usedIn": "Used in",
     "group": {
-      "languages": "Languages",
-      "backend": "Backend and data",
-      "frontend": "Frontend",
-      "tooling": "Tooling"
-    }
+      "backend": "Backend",
+      "data": "Data",
+      "platform": "Platform and infrastructure",
+      "observability": "Observability",
+      "integrations": "Integrations"
+    },
+    "seeCase": "Case study"
   },
   "contact": {
     "title": "Contact",
-    "hint": { "intro": "contact introduction" },
-    "method": { "email": "Email", "github": "GitHub", "linkedin": "LinkedIn" }
+    "hint": {
+      "intro": "contact introduction"
+    },
+    "method": {
+      "email": "Email",
+      "github": "GitHub",
+      "linkedin": "LinkedIn"
+    }
   },
   "notFound": {
     "title": "Page not found",
     "text": "No page exists at this address.",
     "home": "Back to home"
   },
-  "footer": { "source": "Source code" }
+  "footer": {
+    "source": "Source code"
+  },
+  "about": {
+    "title": "About",
+    "intro": "about page text"
+  }
 }

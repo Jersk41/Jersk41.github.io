@@ -3,7 +3,7 @@
 // Unknown paths get 404.html, which boots the same app and renders the not-found page.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { allRoutes } from "../src/lib/routes";
+import { allRoutes, canonicalUrl, switchLangPath, SITE_URL, LANGS } from "../src/lib/routes";
 import { parseFrontmatter } from "../src/lib/frontmatter";
 import { buildHead, headToHtml, notFoundHead } from "../src/seo";
 import en from "../src/i18n/en.json";
@@ -41,7 +41,7 @@ function pageTitle(lang: "en" | "id", page: string, slug?: string): string {
     const own = titles[lang][slug!] || titles[lang === "en" ? "id" : "en"][slug!];
     return `${own || d.cases.untitled} - ${site}`;
   }
-  const label = { caseStudies: d.cases.title, projects: d.projects.title, skills: d.skills.title, contact: d.contact.title }[page]!;
+  const label = { caseStudies: d.cases.title, projects: d.projects.title, skills: d.skills.title, about: d.about.title, contact: d.contact.title }[page]!;
   return `${label} - ${site}`;
 }
 
@@ -53,4 +53,18 @@ for (const r of routes) {
   writeFileSync(out, html);
 }
 writeFileSync(join(dist, "404.html"), render("en", `${en.notFound.title} - ${en.site.name}`, headToHtml(notFoundHead("en", ""))));
+// Sitemap with hreflang alternates, and robots.txt pointing at it. Both use SITE_URL.
+const urlset = routes
+  .map((r) => {
+    const alts = [...LANGS.map((l) => [l, switchLangPath(r.path, l)] as const), ["x-default", switchLangPath(r.path, "en")] as const]
+      .map(([hl, p]) => `    <xhtml:link rel="alternate" hreflang="${hl}" href="${canonicalUrl(p)}" />`)
+      .join("\n");
+    return `  <url>\n    <loc>${canonicalUrl(r.path)}</loc>\n${alts}\n  </url>`;
+  })
+  .join("\n");
+writeFileSync(
+  join(dist, "sitemap.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urlset}\n</urlset>\n`,
+);
+writeFileSync(join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 console.log(`prerender: ${routes.length} routes + 404.html`);
