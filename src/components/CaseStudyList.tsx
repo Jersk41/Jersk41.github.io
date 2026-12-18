@@ -16,11 +16,11 @@ export function CaseStudyList({ level = 3 }: { level?: 2 | 3 }) {
       {caseStudies.map((cs) => {
         const { doc, docLang } = pickDoc(cs, lang);
         return (
-          <li key={cs.slug} className="panel panel-link relative p-4">
+          <li key={cs.slug} className="panel relative p-4">
             <H className="text-h3">
               <Link to={pagePath(lang, "caseStudy", cs.slug)} lang={docLang} className="card-link group flex items-start justify-between gap-3">
                 <span>{doc.title || <Pending hint={t("cases.hint.title")} />}</span>
-                <ArrowRight size={18} aria-hidden="true" className="mt-1.5 shrink-0 text-muted transition-transform duration-150 group-hover:translate-x-1 group-focus-visible:translate-x-1" />
+                <ArrowRight size={18} aria-hidden="true" className="mt-1.5 shrink-0 text-muted transition duration-150 group-hover:translate-x-1 group-hover:text-fg group-focus-visible:translate-x-1 group-focus-visible:text-fg" />
               </Link>
             </H>
             {(doc.summary || SHOW_PENDING) && (

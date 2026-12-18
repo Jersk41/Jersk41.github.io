@@ -76,6 +76,7 @@
     "id": "psikotes",
     "name": "Psikotes",
     "group": "cmcentre",
+    "weight": "minor",
     "technologies": [
       "Traefik",
       "Redis",

@@ -69,12 +69,13 @@
   }
 
   a {
-    color: var(--color-accent);
+    color: inherit;
     text-decoration: none;
     transition: color 150ms, opacity 150ms;
   }
   a:hover,
   a:focus-visible {
+    color: var(--color-accent);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -116,12 +117,28 @@
   .tag {
     @apply inline-block rounded-panel border border-line px-2 py-0.5 font-mono text-label text-fg;
   }
+  /* Primary action: the only button that is accent by default. */
+  .btn-primary {
+    @apply inline-flex min-h-11 items-center gap-1.5 rounded-panel border border-accent px-4 text-caption text-accent;
+    transition: color 150ms, opacity 150ms, background-color 150ms;
+  }
+  .btn-primary:hover {
+    @apply bg-raised;
+    text-decoration: none;
+  }
+  .btn-primary:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-panel);
+    text-decoration: none;
+  }
+  /* Outlined secondary action (repository): neutral text, accent on hover. */
   .btn-link {
-    @apply inline-flex min-h-11 items-center gap-1.5 rounded-panel border border-muted px-4 text-caption text-accent;
+    @apply inline-flex min-h-11 items-center gap-1.5 rounded-panel border border-muted px-4 text-caption text-fg;
     transition: color 150ms, opacity 150ms, background-color 150ms;
   }
   .btn-link:hover {
-    @apply bg-raised;
+    @apply bg-raised text-accent;
     text-decoration: none;
   }
   .btn-link:focus-visible {
@@ -162,16 +179,13 @@
   .prose-cs li {
     text-wrap: pretty;
   }
-  /* Whole card is the click target: the title link stretches over the card. */
-  .panel-link {
-    transition: background-color 150ms;
+  /* Whole card is the click target: the title link stretches over the card. The arrow is the only cue. */
+  .card-link {
+    color: var(--color-accent);
   }
-  .panel-link:hover {
-    @apply bg-raised;
-  }
-  .panel-link:hover .card-link {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+  .card-link:hover,
+  .card-link:focus-visible {
+    text-decoration: none;
   }
   .card-link::after {
     content: "";
@@ -181,11 +195,13 @@
   }
   .card-link:focus-visible {
     outline: none;
-    text-decoration: underline;
   }
   .card-link:focus-visible::after {
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
+  }
+  .prose-cs a {
+    color: var(--color-accent);
   }
   .prose-cs p a,
   .prose-cs li a {

@@ -17,7 +17,7 @@ export function Home() {
         <h1 id="home-title" className="text-h1">
           {t("site.name")}
         </h1>
-        <p className="panel-label mt-3">
+        <p className="mt-3 text-caption text-secondary">
           {t("home.role")}, {t("home.location")}
         </p>
         <p className="measure mt-4">{t("home.summary")}</p>

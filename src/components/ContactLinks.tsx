@@ -29,7 +29,7 @@ export function ContactLinks({ only, primary }: { only?: string[]; primary?: str
           <li key={c.id}>
             <a
               href={c.url}
-              className={c.id === primary ? "btn-link" : "touch min-w-11 gap-1.5"}
+              className={c.id === primary ? "btn-primary" : "touch min-w-11 gap-1.5 text-secondary hover:text-accent focus-visible:text-accent"}
               {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             >
               {c.id === "email" ? <Mail size={14} aria-hidden="true" /> : <Ext size={14} aria-hidden="true" />}

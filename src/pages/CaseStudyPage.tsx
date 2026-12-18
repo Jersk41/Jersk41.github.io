@@ -23,7 +23,7 @@ function Found({ slug }: { slug: string }) {
   return (
     <article className="mx-auto max-w-prose" lang={docLang}>
       <p>
-        <Link to={pagePath(lang, "caseStudies")} lang={lang} className="touch text-caption">
+        <Link to={pagePath(lang, "caseStudies")} lang={lang} className="touch text-caption text-secondary hover:text-accent focus-visible:text-accent">
           {t("cases.back")}
         </Link>
       </p>
