@@ -29,14 +29,11 @@
   "home": {
     "cases": "Case studies",
     "projects": "Projects",
-    "contact": "Contact",
     "allCases": "All case studies",
     "allProjects": "All projects",
     "role": "Backend engineer",
     "location": "Bandung, Indonesia",
     "summary": "Runs the Docker base image and Swarm cluster the team's Laravel apps ship on.",
-    "proof": { "1": "3-node Docker Swarm", "2": "symptom to fix in 10 to 30 min", "3": "patched Docker base image" },
-    "proofLabel": "Key facts",
     "links": "Links",
     "description": "Backend engineer in Bandung. Builds web applications with Laravel and maintains a Docker base image used across a team."
   },

@@ -17,18 +17,10 @@ export function Home() {
         <h1 id="home-title" className="text-h1">
           {t("site.name")}
         </h1>
-        <p className="panel-label mt-3 flex flex-col sm:flex-row">
-          <span className="sm:pr-3">{t("home.role")}</span>
-          <span className="sm:border-l sm:border-muted sm:pl-3">{t("home.location")}</span>
+        <p className="panel-label mt-3">
+          {t("home.role")}, {t("home.location")}
         </p>
         <p className="measure mt-4">{t("home.summary")}</p>
-        <ul className="panel-label mt-4 flex flex-col sm:flex-row" aria-label={t("home.proofLabel")}>
-          {["1", "2", "3"].map((n, i) => (
-            <li key={n} className={i > 0 ? "sm:border-l sm:border-muted sm:px-3" : "sm:pr-3"}>
-              {t(`home.proof.${n}`)}
-            </li>
-          ))}
-        </ul>
         <div className="mt-6">
           <ContactLinks only={["email", "cv"]} primary="email" />
         </div>
@@ -56,16 +48,6 @@ export function Home() {
         <p className="mt-4">
           <AllLink to={pagePath(lang, "projects")}>{t("home.allProjects")}</AllLink>
         </p>
-      </section>
-
-      <section aria-labelledby="home-contact">
-        <h2 id="home-contact" className="text-h2">
-          {t("home.contact")}
-        </h2>
-        <p className="measure mt-3">{t("contact.intro")}</p>
-        <div className="mt-4">
-          <ContactLinks only={["email", "cv"]} primary="email" />
-        </div>
       </section>
     </div>
   );

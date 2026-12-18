@@ -125,15 +125,14 @@ try {
     const prodNames = await page.locator("main a[data-product-link]").evaluateAll((els) => els.map((e) => (e.textContent ?? "").replace(/\s+/g, " ").trim()));
     if (new Set(prodNames).size !== prodNames.length || prodNames.length === 0) fail(`product button names not unique: ${prodNames.join(" | ")}`);
 
-    // Home: exactly three compact project cards, no tech tags; closing contact section with a mailto link
+    // Home: exactly three compact project cards, no tech tags; no closing contact section (contact lives in the hero and on /contact)
     for (const hp of ["/", "/id/"]) {
       await page.goto(base + hp, { waitUntil: "networkidle" });
       const ids = await page.locator("section[aria-labelledby=home-projects] li.panel").evaluateAll((els) => els.map((e) => e.id));
       if (ids.join() !== "siap,disfo,pos") fail(`home project cards on ${hp} @${viewport.width}: ${ids.join()}`);
       if ((await page.locator("section[aria-labelledby=home-projects] .tag").count()) !== 0) fail(`home shows tech tags on ${hp} @${viewport.width}`);
-      const last = page.locator("main section").last();
-      if ((await last.locator("h2").count()) !== 1 || (await last.getAttribute("aria-labelledby")) !== "home-contact") fail(`home closing section missing on ${hp} @${viewport.width}`);
-      if ((await last.locator('a[href^="mailto:"]').count()) !== 1) fail(`home closing section has no email link on ${hp} @${viewport.width}`);
+      if ((await page.locator("section[aria-labelledby=home-contact]").count()) !== 0) fail(`home still has a closing contact section on ${hp} @${viewport.width}`);
+      if ((await page.locator('main a[href^="mailto:"]').count()) !== 1) fail(`home should have exactly one email link on ${hp} @${viewport.width}`);
     }
     await page.goto(base + "/projects/", { waitUntil: "networkidle" });
 
