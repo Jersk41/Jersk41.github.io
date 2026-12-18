@@ -52,7 +52,17 @@
     "id": "observability-stack-demo",
     "name": "observability-stack-demo",
     "group": "other",
-    "technologies": [],
+    "technologies": [
+      "Grafana",
+      "Prometheus",
+      "Loki",
+      "Tempo",
+      "Grafana Alloy",
+      "Alertmanager",
+      "Traefik",
+      "OpenTelemetry",
+      "Docker Compose"
+    ],
     "repo": {
       "url": "https://github.com/Jersk41/observability-stack-demo",
       "status": "public"
@@ -63,7 +73,13 @@
     "id": "docker-swarm-mcp",
     "name": "docker-swarm-mcp",
     "group": "other",
-    "technologies": [],
+    "technologies": [
+      "TypeScript",
+      "Node.js",
+      "MCP SDK",
+      "Dockerode",
+      "Docker Swarm"
+    ],
     "repo": {
       "url": null,
       "status": "private"
@@ -74,7 +90,13 @@
     "id": "personal-hub",
     "name": "personal-hub",
     "group": "other",
-    "technologies": [],
+    "technologies": [
+      "TypeScript",
+      "Node.js",
+      "discord.js",
+      "SQLite",
+      "Vitest"
+    ],
     "repo": {
       "url": null,
       "status": "private"
@@ -85,7 +107,13 @@
     "id": "ai-discord-bot",
     "name": "ai-discord-bot",
     "group": "other",
-    "technologies": [],
+    "technologies": [
+      "TypeScript",
+      "discord.js",
+      "Hugging Face Inference API",
+      "Jest",
+      "GitHub Actions"
+    ],
     "repo": {
       "url": "https://github.com/Jersk41/ai-discord-bot",
       "status": "public"
@@ -96,7 +124,13 @@
     "id": "podomoro",
     "name": "Podomoro",
     "group": "other",
-    "technologies": [],
+    "technologies": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Zustand"
+    ],
     "repo": {
       "url": "https://github.com/Jersk41/podomoro",
       "status": "public"
@@ -107,12 +141,14 @@
     "id": "grub-theme",
     "name": "GRUB-Theme",
     "group": "other",
-    "technologies": [],
+    "technologies": [
+      "GRUB",
+      "Shell"
+    ],
     "repo": {
       "url": "https://github.com/Jersk41/GRUB-Theme",
       "status": "public"
     },
-    "links": [],
-    "compact": true
+    "links": []
   }
 ]

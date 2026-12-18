@@ -35,21 +35,21 @@
     ]
   },
   "observability-stack-demo": {
-    "summary": null
+    "summary": "An observability stack that runs locally with Docker Compose. A demo service sends metrics, logs, and traces over OpenTelemetry, and Grafana shows all three with links between the signals. Two alerts can be triggered on demand. A generic version of the stack used on Docker Swarm."
   },
   "docker-swarm-mcp": {
-    "summary": null
+    "summary": "A read-only MCP server for monitoring a Docker Swarm cluster (services, tasks, nodes, containers, logs) from Claude or another MCP client, without SSH to a manager node. No deploy or scale tools, sensitive environment variables are redacted automatically, and access uses one bearer token per team member."
   },
   "personal-hub": {
-    "summary": null
+    "summary": "A personal Discord bot that captures notes, links, and files from one channel into Karakeep, classifies each item, and summarizes the follow-up queue in a daily digest. If Karakeep is unreachable, entries go to a local SQLite queue and are resent. Documents worth archiving are reviewed in a staging area, then moved to a vault."
   },
   "ai-discord-bot": {
-    "summary": null
+    "summary": "A Discord bot that answers questions through Hugging Face language models and reads text aloud in voice channels, with a profanity filter before anything is spoken. Voices are available in Indonesian, English, Sundanese, and Javanese."
   },
   "podomoro": {
-    "summary": null
+    "summary": "A pomodoro app for working with AI assistants. Besides the timer, it keeps a note of each prompt's goal and a list of AI hallucinations met along the way, and its break reminders prompt you to review the diff and check package imports. Data stays in the browser, with no server or account."
   },
   "grub-theme": {
-    "summary": null
+    "summary": "A collection of anime and VTuber GRUB themes by another developer. Contribution: the Airani Iofifteen VTuber theme, including fixes for a stretched icon on 1920x1080 displays and a blurry background image."
   }
 }
