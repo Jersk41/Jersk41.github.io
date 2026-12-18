@@ -105,6 +105,20 @@
   .tag {
     @apply inline-block rounded-panel border border-line px-2 py-0.5 font-mono text-label text-fg;
   }
+  .btn-link {
+    @apply inline-flex min-h-11 items-center gap-1.5 rounded-panel border border-line px-4 text-caption text-accent;
+    transition: color 150ms, opacity 150ms, background-color 150ms;
+  }
+  .btn-link:hover {
+    @apply bg-raised;
+    text-decoration: none;
+  }
+  .btn-link:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-panel);
+    text-decoration: none;
+  }
   .pending {
     @apply inline-block rounded-panel border border-dashed border-muted px-2 py-0.5 font-mono text-label font-normal text-muted;
   }

@@ -13,6 +13,8 @@ interface SkillItem {
   name: string;
   projects?: string[];
   caseStudies?: string[];
+  /** Link to case studies only; never derive project links from technology tags. */
+  caseStudiesOnly?: boolean;
 }
 
 export function Skills() {
@@ -22,10 +24,12 @@ export function Skills() {
 
   /** Projects from technology tags plus explicit ids, deduplicated, in projects.json order. */
   const usedIn = (skill: SkillItem) =>
-    projects.filter(
-      (p) =>
-        p.technologies.some((x) => x.toLowerCase() === skill.name.toLowerCase()) || skill.projects?.includes(p.id),
-    );
+    skill.caseStudiesOnly
+      ? []
+      : projects.filter(
+          (p) =>
+            p.technologies.some((x) => x.toLowerCase() === skill.name.toLowerCase()) || skill.projects?.includes(p.id),
+        );
   const casesFor = (skill: SkillItem) =>
     caseStudies.filter((cs) => skill.caseStudies?.includes(cs.slug) && getCaseStudy(cs.slug));
 

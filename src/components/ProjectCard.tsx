@@ -26,7 +26,7 @@ export function ProjectCard({ project }: { project: Project }) {
           <h3 className="text-h3">{name}</h3>
           {isPublic && <OpenSourceBadge />}
           {text.summary && <p className="text-caption text-muted">{text.summary}</p>}
-          {isPublic && repo.url && <ExternalLink href={repo.url}>{t("projects.repo")}</ExternalLink>}
+          {isPublic && repo.url && <ExternalLink href={repo.url} className="btn-link">{t("projects.repo")}</ExternalLink>}
         </div>
       </li>
     );
@@ -78,7 +78,7 @@ export function ProjectCard({ project }: { project: Project }) {
         ))}
       {showLinks && (
         <div className="mt-2 flex flex-wrap items-center gap-x-6 text-caption">
-          {isPublic && repo.url && <ExternalLink href={repo.url}>{t("projects.repo")}</ExternalLink>}
+          {isPublic && repo.url && <ExternalLink href={repo.url} className="btn-link">{t("projects.repo")}</ExternalLink>}
           {project.links.map((l) => (
             <ExternalLink key={l.url} href={l.url}>
               {t(`projects.link.${l.kind}`)}

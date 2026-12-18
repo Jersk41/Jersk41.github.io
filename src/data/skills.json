@@ -27,6 +27,13 @@
         },
         {
           "name": "Redis"
+        },
+        {
+          "name": "PgBouncer",
+          "caseStudies": [
+            "infrastructure"
+          ],
+          "caseStudiesOnly": true
         }
       ]
     },
@@ -43,7 +50,8 @@
           "name": "Ansible",
           "caseStudies": [
             "infrastructure"
-          ]
+          ],
+          "caseStudiesOnly": true
         },
         {
           "name": "MinIO",
@@ -54,6 +62,13 @@
           "caseStudies": [
             "infrastructure"
           ]
+        },
+        {
+          "name": "GitLab CI/CD",
+          "caseStudies": [
+            "infrastructure"
+          ],
+          "caseStudiesOnly": true
         }
       ]
     },
@@ -70,6 +85,43 @@
           "caseStudies": [
             "observability"
           ]
+        },
+        {
+          "name": "Grafana",
+          "caseStudies": [
+            "observability",
+            "infrastructure"
+          ],
+          "caseStudiesOnly": true
+        },
+        {
+          "name": "Prometheus",
+          "caseStudies": [
+            "observability",
+            "infrastructure"
+          ],
+          "caseStudiesOnly": true
+        },
+        {
+          "name": "Loki",
+          "caseStudies": [
+            "observability"
+          ],
+          "caseStudiesOnly": true
+        },
+        {
+          "name": "Tempo",
+          "caseStudies": [
+            "observability"
+          ],
+          "caseStudiesOnly": true
+        },
+        {
+          "name": "Grafana Alloy",
+          "caseStudies": [
+            "observability"
+          ],
+          "caseStudiesOnly": true
         }
       ]
     },

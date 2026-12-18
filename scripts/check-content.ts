@@ -56,11 +56,13 @@ for (const p of projects) {
 
 // 3a. skills.json references: project ids and case study slugs must exist
 const skills = JSON.parse(readFileSync(join(root, "src/data/skills.json"), "utf8")) as {
-  groups: { id: string; items: { name: string; projects?: string[]; caseStudies?: string[] }[] }[];
+  groups: { id: string; items: { name: string; projects?: string[]; caseStudies?: string[]; caseStudiesOnly?: boolean }[] }[];
 };
 const csSlugs = new Set([...files("en"), ...files("id")].map((f) => f.replace(/\.md$/, "")));
 for (const g of skills.groups)
   for (const item of g.items) {
+    if (item.caseStudiesOnly && item.projects) fail(`skills.json: "${item.name}" is caseStudiesOnly but has projects`);
+    if (item.caseStudiesOnly && !item.caseStudies?.length) fail(`skills.json: "${item.name}" is caseStudiesOnly but has no caseStudies`);
     for (const id of item.projects ?? []) if (!projects.some((p) => p.id === id)) fail(`skills.json: "${item.name}" references unknown project "${id}"`);
     for (const slug of item.caseStudies ?? []) if (!csSlugs.has(slug)) fail(`skills.json: "${item.name}" references unknown case study "${slug}"`);
   }
