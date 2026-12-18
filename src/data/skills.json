@@ -11,6 +11,9 @@
         },
         {
           "name": "Node.js"
+        },
+        {
+          "name": "TypeScript"
         }
       ]
     },
@@ -18,10 +21,22 @@
       "id": "data",
       "items": [
         {
-          "name": "PostgreSQL"
+          "name": "PostgreSQL",
+          "projects": [
+            "siap",
+            "psikotes",
+            "wavy-wabi"
+          ]
         },
         {
           "name": "Redis"
+        },
+        {
+          "name": "PgBouncer",
+          "caseStudies": [
+            "infrastructure"
+          ],
+          "caseStudiesOnly": true
         }
       ]
     },
@@ -32,15 +47,34 @@
           "name": "Docker Swarm"
         },
         {
+          "name": "Docker Compose"
+        },
+        {
           "name": "Traefik"
         },
         {
           "name": "Ansible",
-          "caseStudy": "infrastructure"
+          "caseStudies": [
+            "infrastructure"
+          ],
+          "caseStudiesOnly": true
         },
         {
           "name": "MinIO",
-          "caseStudy": "infrastructure"
+          "projects": [
+            "siap",
+            "psikotes"
+          ],
+          "caseStudies": [
+            "infrastructure"
+          ]
+        },
+        {
+          "name": "GitLab CI/CD",
+          "caseStudies": [
+            "infrastructure"
+          ],
+          "caseStudiesOnly": true
         }
       ]
     },
@@ -48,7 +82,52 @@
       "id": "observability",
       "items": [
         {
-          "name": "OpenTelemetry"
+          "name": "OpenTelemetry",
+          "projects": [
+            "siap",
+            "disfo",
+            "psikotes"
+          ],
+          "caseStudies": [
+            "observability"
+          ]
+        },
+        {
+          "name": "Grafana",
+          "caseStudies": [
+            "observability",
+            "infrastructure"
+          ],
+          "caseStudiesOnly": true
+        },
+        {
+          "name": "Prometheus",
+          "caseStudies": [
+            "observability",
+            "infrastructure"
+          ],
+          "caseStudiesOnly": true
+        },
+        {
+          "name": "Loki",
+          "caseStudies": [
+            "observability"
+          ],
+          "caseStudiesOnly": true
+        },
+        {
+          "name": "Tempo",
+          "caseStudies": [
+            "observability"
+          ],
+          "caseStudiesOnly": true
+        },
+        {
+          "name": "Grafana Alloy",
+          "caseStudies": [
+            "observability"
+          ],
+          "caseStudiesOnly": true
         }
       ]
     },

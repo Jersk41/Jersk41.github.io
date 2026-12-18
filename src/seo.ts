@@ -11,10 +11,11 @@ export interface HeadSpec {
   title: string;
   links: HeadLink[];
   noindex?: boolean;
+  description?: string;
 }
 
 /** Canonical + hreflang alternates for a page, from its path in any language. */
-export function buildHead(lang: Lang, path: string, title: string): HeadSpec {
+export function buildHead(lang: Lang, path: string, title: string, description?: string): HeadSpec {
   const links: HeadLink[] = [{ rel: "canonical", href: canonicalUrl(path) }];
   for (const l of LANGS) {
     links.push({ rel: "alternate", hreflang: l, href: canonicalUrl(switchLangPath(path, l)) });
@@ -24,7 +25,7 @@ export function buildHead(lang: Lang, path: string, title: string): HeadSpec {
     hreflang: "x-default",
     href: canonicalUrl(switchLangPath(path, "en")),
   });
-  return { lang, title, links };
+  return { lang, title, links, ...(description ? { description } : {}) };
 }
 
 export const notFoundHead = (lang: Lang, title: string): HeadSpec => ({
@@ -43,7 +44,22 @@ export function headToHtml(h: HeadSpec): string {
     (l) =>
       `<link data-seo rel="${l.rel}"${l.hreflang ? ` hreflang="${l.hreflang}"` : ""} href="${esc(l.href)}" />`,
   );
+  if (h.description) tags.push(`<meta data-seo name="description" content="${esc(h.description)}" />`);
   if (h.noindex) tags.push(`<meta data-seo name="robots" content="noindex" />`);
+  // Social preview: same canonical address as the page, on SITE_URL.
+  const canonical = h.links.find((l) => l.rel === "canonical")?.href;
+  if (canonical) {
+    const og: [string, string][] = [
+      ["og:type", "website"],
+      ["og:url", canonical],
+      ["og:title", h.title],
+      ...(h.description ? [["og:description", h.description] as [string, string]] : []),
+      ["og:locale", h.lang === "id" ? "id_ID" : "en_US"],
+      ["og:image", `${SITE_URL}/me.jpg`],
+    ];
+    for (const [p, c] of og) tags.push(`<meta data-seo property="${p}" content="${esc(c)}" />`);
+    tags.push(`<meta data-seo name="twitter:card" content="summary" />`);
+  }
   return tags.join("\n    ");
 }
 

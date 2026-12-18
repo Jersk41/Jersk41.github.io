@@ -20,7 +20,8 @@
   "lang": {
     "en": "English",
     "id": "Bahasa Indonesia",
-    "suggest": "Situs ini juga tersedia dalam Bahasa Indonesia."
+    "suggest": "Situs ini juga tersedia dalam Bahasa Indonesia.",
+    "suggestLabel": "Saran bahasa"
   },
   "pending": {
     "prefix": "Teks menunggu"
@@ -31,51 +32,49 @@
     "contact": "Kontak",
     "allCases": "Semua studi kasus",
     "allProjects": "Semua proyek",
-    "hint": {
-      "role": "baris peran",
-      "summary": "ringkasan profil"
-    }
+    "role": "Backend engineer",
+    "location": "Bandung, Indonesia",
+    "summary": "Merawat base image Docker dan cluster Swarm tempat aplikasi Laravel tim berjalan.",
+    "proof": { "1": "Docker Swarm 3 node", "2": "dari gejala ke perbaikan 10 sampai 30 menit", "3": "base image Docker yang rutin ditambal" },
+    "proofLabel": "Fakta utama",
+    "links": "Tautan",
+    "description": "Backend engineer di Bandung. Membuat aplikasi web dengan Laravel dan merawat base image Docker yang dipakai satu tim."
   },
   "cases": {
     "title": "Studi kasus",
     "hint": {
-      "intro": "pengantar studi kasus",
       "title": "judul studi kasus",
       "summary": "ringkasan studi kasus"
     },
     "untitled": "Studi kasus (judul menunggu)",
     "fallback": "Studi kasus ini belum tersedia dalam Bahasa Indonesia. Menampilkan versi bahasa Inggris.",
-    "back": "Semua studi kasus",
-    "slug": "Slug"
+    "back": "Semua studi kasus"
   },
   "projects": {
     "title": "Proyek",
-    "other": "Proyek lain dan open source",
-    "oss": "Kontribusi open source",
+    "other": "Proyek lain",
     "hint": {
-      "intro": "pengantar proyek",
-      "otherIntro": "pengantar proyek lain",
       "summary": "ringkasan satu kalimat",
-      "tech": "teknologi",
-      "repoStatus": "publik atau privat"
+      "tech": "teknologi"
     },
     "repo": "Repositori",
     "technologies": "Teknologi",
     "link": {
       "demo": "Demo",
       "page": "Halaman",
-      "community": "Server komunitas"
+      "community": "Server komunitas",
+      "product": "Lihat produk"
     },
-    "cmcentre": "cmcentre",
-    "own": "Repositori",
+    "cmcentre": "CM Centre",
     "role": "Peran",
-    "repoPrivate": "Repositori privat",
-    "repoUnknown": "Status repositori"
+    "badge": {
+      "openSource": "Open source"
+    },
+    "intro": "Kode proyek CM Centre dan beberapa repo pribadi tidak dipublikasikan. Proyek yang terbuka ditandai Open source dan punya tombol ke repositorinya."
   },
   "skills": {
     "title": "Keahlian",
     "hint": {
-      "intro": "pengantar keahlian",
       "evidence": "bukti"
     },
     "usedIn": "Dipakai di",
@@ -85,19 +84,18 @@
       "platform": "Platform dan infrastruktur",
       "observability": "Observability",
       "integrations": "Integrasi"
-    },
-    "seeCase": "Studi kasus"
+    }
   },
   "contact": {
     "title": "Kontak",
-    "hint": {
-      "intro": "pengantar kontak"
-    },
+    "hint": {},
     "method": {
       "email": "Email",
       "github": "GitHub",
-      "linkedin": "LinkedIn"
-    }
+      "linkedin": "LinkedIn",
+      "cv": "CV"
+    },
+    "intro": "Kalau mau berkolaborasi, silakan kontak lewat email."
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",

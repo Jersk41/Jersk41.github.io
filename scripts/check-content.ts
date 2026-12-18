@@ -42,15 +42,35 @@ for (const f of new Set([...files("en"), ...files("id")])) {
 }
 
 // 3. project data: per-language text files cover every project id
-const projects = JSON.parse(readFileSync(join(root, "src/data/projects.json"), "utf8")) as { id: string; repo: { url: string | null; status: string } | null }[];
+const projects = JSON.parse(readFileSync(join(root, "src/data/projects.json"), "utf8")) as { id: string; group?: string; repo: { url: string | null; status: string } | null }[];
 for (const l of ["en", "id"]) {
   const t = JSON.parse(readFileSync(join(root, `src/data/projects.${l}.json`), "utf8"));
   for (const p of projects) if (!(p.id in t)) fail(`projects.${l}.json: missing id "${p.id}"`);
 }
 for (const p of projects) {
+  if (p.repo?.status === "public" && !p.repo.url) fail(`projects.json: "${p.id}" is public but has no url`);
   if (p.repo?.status === "private" && p.repo.url) fail(`projects.json: "${p.id}" is private but has a url (no link allowed)`);
   if (p.repo && !["public", "private", "unknown"].includes(p.repo.status)) fail(`projects.json: "${p.id}" has bad repo status`);
+  if (!["cmcentre", "other"].includes((p as { group?: string }).group ?? "")) fail(`projects.json: "${p.id}" has bad group`);
 }
+
+// 3a. skills.json references: project ids and case study slugs must exist
+const skills = JSON.parse(readFileSync(join(root, "src/data/skills.json"), "utf8")) as {
+  groups: { id: string; items: { name: string; projects?: string[]; caseStudies?: string[]; caseStudiesOnly?: boolean }[] }[];
+};
+const csSlugs = new Set([...files("en"), ...files("id")].map((f) => f.replace(/\.md$/, "")));
+for (const g of skills.groups)
+  for (const item of g.items) {
+    if (item.caseStudiesOnly && item.projects) fail(`skills.json: "${item.name}" is caseStudiesOnly but has projects`);
+    if (item.caseStudiesOnly && !item.caseStudies?.length) fail(`skills.json: "${item.name}" is caseStudiesOnly but has no caseStudies`);
+    for (const id of item.projects ?? []) if (!projects.some((p) => p.id === id)) fail(`skills.json: "${item.name}" references unknown project "${id}"`);
+    for (const slug of item.caseStudies ?? []) if (!csSlugs.has(slug)) fail(`skills.json: "${item.name}" references unknown case study "${slug}"`);
+  }
+
+// 3c. contacts: url may be null (shown as a dev-only marker); a url needs no text field requirement
+const contacts = JSON.parse(readFileSync(join(root, "src/data/contacts.json"), "utf8")) as { id: string; text: string | null; url: string | null }[];
+for (const c of contacts) if (c.url !== null && typeof c.url !== "string") fail(`contacts.json: "${c.id}" has a bad url`);
+if (contacts.some((c) => /@gmail\./.test(`${c.text ?? ""}${c.url ?? ""}`))) fail("contacts.json: gmail address must not be published");
 
 // 3b. every case study has a front matter and both languages exist for each slug
 const aboutOk = ["en", "id"].every((l) => readFileSync(join(root, `src/content/about/${l}.md`), "utf8").trim().length > 0);

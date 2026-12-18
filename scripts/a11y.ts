@@ -17,6 +17,8 @@ const server = spawn("node", ["scripts/serve-dist.mjs"], { env: { ...process.env
 const failures: string[] = [];
 const pending: string[] = [];
 const fail = (m: string) => failures.push(m);
+// Public build: no pending markers allowed. EXPECT_PENDING=1 is for a VITE_SHOW_PENDING=1 build; it only collects them.
+const expectPending = process.env.EXPECT_PENDING === "1";
 
 async function waitUp() {
   for (let i = 0; i < 50; i++) {
@@ -36,6 +38,18 @@ try {
   if (!sm.includes("https://japarsidik.my.id/id/projects/") || sm.includes("github.io")) fail("sitemap.xml missing routes or has wrong domain");
   if (!(await (await fetch(base + "/robots.txt")).text()).includes("https://japarsidik.my.id/sitemap.xml")) fail("robots.txt does not point at the sitemap");
   const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined, args: ["--no-sandbox"] });
+  // Header is at most two rows on a phone: name and language on the first, nav on the second.
+  for (const hp of ["/", "/id/"]) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "en-US" });
+    const page = await ctx.newPage();
+    await page.goto(base + hp, { waitUntil: "networkidle" });
+    const top = (sel: string) => page.locator(sel).first().evaluate((e) => e.getBoundingClientRect().top);
+    const nameTop = await top("header > div > a");
+    const navTop = await top("header nav");
+    const langTop = await top("header ul");
+    if (!(navTop > nameTop + 8) || Math.abs(langTop - nameTop) > 4) fail(`mobile header on ${hp} is not two rows (name ${nameTop}, lang ${langTop}, nav ${navTop})`);
+    await ctx.close();
+  }
   for (const viewport of [{ width: 360, height: 740 }, { width: 1280, height: 800 }]) {
     const ctx = await browser.newContext({ viewport, locale: "en-US" });
     const page = await ctx.newPage();
@@ -57,7 +71,7 @@ try {
       if (hreflangs.join() !== "en,id,x-default") fail(`${tag}: hreflang set is ${hreflangs.join()}`);
       if ((await page.locator('link[rel="canonical"]').count()) !== 1) fail(`${tag}: need exactly one canonical`);
       const pend = await page.locator("[data-pending]").allTextContents();
-      if (pend.length === 0 && r.page !== "contact") fail(`${tag}: no pending marker found`);
+      if (!expectPending && pend.length > 0) fail(`${tag}: ${pend.length} pending marker(s) in the public build`);
       if (viewport.width === 1280) pending.push(...pend.map((x) => `${r.path} ${x}`));
       if (await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) fail(`${tag}: horizontal overflow`);
 
@@ -83,16 +97,55 @@ try {
     await page.waitForURL(/\/id\/projects\/?$/);
     await page.waitForFunction(() => document.documentElement.lang === "id", null, { timeout: 5000 }).catch(() => fail(`language switch did not set lang=id @${viewport.width}`));
 
-    // Private repos: marker shown, never a link
+    // Whitelist: only public repos have a link and a badge; private ones show nothing
     await page.goto(base + "/projects/", { waitUntil: "networkidle" });
-    if ((await page.locator("[data-repo-private]").count()) < 2) fail("private repo marker missing");
     for (const name of ["docker-swarm-mcp", "personal-hub"]) {
       if ((await page.locator(`a[href*="${name}"]`).count()) !== 0) fail(`link to private repo ${name} is active`);
     }
+    const badges = await page.locator("main li.panel .tag", { hasText: "Open source" }).count();
+    if (badges !== 4) fail(`expected 4 Open source badges, found ${badges}`);
+    if ((await page.locator("main li.panel[id]").count()) !== 11) fail("project cards must be one panel with an id each");
+
+    // Product buttons: SIAP, Wavy and Wabi, Psikotes on projects; only SIAP on home (disfo and pos have none). New tab, safe rel
+    const wantProd: Record<string, string[]> = {
+      "/projects/": ["siap", "wavy-wabi", "psikotes"],
+      "/": ["siap"],
+    };
+    for (const path of ["/projects/", "/"]) {
+      await page.goto(base + path, { waitUntil: "networkidle" });
+      const prod = await page.locator("main a[data-product-link]").evaluateAll((els) =>
+        els.map((e) => [e.closest("li.panel")?.id, e.getAttribute("target"), e.getAttribute("rel")].join(" ")),
+      );
+      const want = wantProd[path].map((id) => `${id} _blank noopener noreferrer`);
+      if (prod.join("|") !== want.join("|")) fail(`product buttons on ${path}: ${prod.join("|")}`);
+    }
+
+    // "View product" accessible names are unique on /projects
+    await page.goto(base + "/projects/", { waitUntil: "networkidle" });
+    const prodNames = await page.locator("main a[data-product-link]").evaluateAll((els) => els.map((e) => (e.textContent ?? "").replace(/\s+/g, " ").trim()));
+    if (new Set(prodNames).size !== prodNames.length || prodNames.length === 0) fail(`product button names not unique: ${prodNames.join(" | ")}`);
+
+    // Home: exactly three compact project cards, no tech tags; closing contact section with a mailto link
+    for (const hp of ["/", "/id/"]) {
+      await page.goto(base + hp, { waitUntil: "networkidle" });
+      const ids = await page.locator("section[aria-labelledby=home-projects] li.panel").evaluateAll((els) => els.map((e) => e.id));
+      if (ids.join() !== "siap,disfo,pos") fail(`home project cards on ${hp} @${viewport.width}: ${ids.join()}`);
+      if ((await page.locator("section[aria-labelledby=home-projects] .tag").count()) !== 0) fail(`home shows tech tags on ${hp} @${viewport.width}`);
+      const last = page.locator("main section").last();
+      if ((await last.locator("h2").count()) !== 1 || (await last.getAttribute("aria-labelledby")) !== "home-contact") fail(`home closing section missing on ${hp} @${viewport.width}`);
+      if ((await last.locator('a[href^="mailto:"]').count()) !== 1) fail(`home closing section has no email link on ${hp} @${viewport.width}`);
+    }
+    await page.goto(base + "/projects/", { waitUntil: "networkidle" });
+
+    // Skills link to project cards by anchor, and every anchor exists
+    await page.goto(base + "/skills/", { waitUntil: "networkidle" });
+    const anchors = await page.locator('main a[href*="/projects/#"]').evaluateAll((els) => els.map((e) => (e as HTMLAnchorElement).hash.slice(1)));
+    await page.goto(base + "/projects/", { waitUntil: "networkidle" });
+    for (const a of new Set(anchors)) if ((await page.locator(`#${a}`).count()) !== 1) fail(`skills link to missing project anchor #${a}`);
 
     // Case study order on the projects page: cmcentre first
     const order = await page.locator("main h3").allTextContents();
-    if (order.slice(0, 4).join("|") !== "SIAP|Disfo|Wavy and Wabi|Psikotes") fail(`cmcentre order wrong: ${order.slice(0, 4).join("|")}`);
+    if (order.slice(0, 5).join("|") !== "SIAP ecosystem|Disfo|Wavy and Wabi|POS|Psikotes") fail(`cmcentre order wrong: ${order.slice(0, 5).join("|")}`);
 
     // Keyboard focus is visible on first tab stop
     await page.goto(base + "/", { waitUntil: "networkidle" });
@@ -120,5 +173,5 @@ if (failures.length) {
   console.error(failures.join("\n"));
   process.exit(1);
 }
-if (process.env.PENDING_OUT) await Bun.write(process.env.PENDING_OUT, pending.join("\n"));
+if (expectPending && process.env.PENDING_OUT) await Bun.write(process.env.PENDING_OUT, pending.join("\n"));
 console.log(`a11y: ${routes.length} routes x 2 viewports ok`);

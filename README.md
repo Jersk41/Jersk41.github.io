@@ -20,9 +20,21 @@ bun run test:a11y      # audit axe + tautan langsung, butuh build lebih dulu
 
 - `src/i18n/en.json`, `id.json`: semua teks antarmuka. Kedua berkas harus punya kunci yang sama.
 - `src/content/case-studies/{en,id}/<slug>.md`: studi kasus per bahasa (front matter: `title`, `summary`, `order`). Jika satu bahasa belum ada, halaman menampilkan bahasa lain dengan catatan.
-- `src/data/projects.json`: data proyek netral bahasa, termasuk `repo.public`. Tautan repo hanya aktif bila `public` bernilai `true` dan `url` terisi.
+- `src/data/projects.json`: data proyek netral bahasa. `group` bernilai `cmcentre` atau `other`; `compact: true` merender satu baris. `repo.status` bernilai `public`, `private`, atau `unknown`: hanya `public` yang menampilkan badge Open source dan tautan (butuh `url`); sisanya tidak menampilkan apa pun.
 - `src/data/projects.en.json`, `projects.id.json`: teks per bahasa. Nilai `null` menampilkan penanda "teks menunggu".
-- `src/data/skills.json`, `contacts.json`: keahlian (dikelompokkan, dikaitkan ke proyek lewat teknologi) dan kontak.
+- `src/data/skills.json`: keahlian per grup. Setiap item punya `name` dan, opsional, `projects` (id proyek di `projects.json`) serta `caseStudies` (slug studi kasus). Proyek juga diturunkan otomatis dari tag `technologies`; keduanya digabung tanpa duplikat. `check:content` memeriksa semua rujukan.
+- `src/data/contacts.json`: kontak (`cv`, `github`, `linkedin`, `email`). `url: null` berarti belum ada; tampil sebagai penanda hanya di mode pengembangan.
+
+## Penanda teks menunggu
+
+Bagian yang belum ada teksnya ditandai `[Teks menunggu: ...]`. Penanda hanya tampil saat `bun run dev` atau pada build dengan `VITE_SHOW_PENDING=1`; build publik menyembunyikannya (`src/lib/pending.ts`).
+
+```
+VITE_SHOW_PENDING=1 bun run build && bun run preview     # pratinjau dengan penanda
+EXPECT_PENDING=1 PENDING_OUT=pending.txt bun run test:a11y   # daftar penanda per rute
+```
+
+Tanpa `EXPECT_PENDING=1`, `test:a11y` gagal bila ada penanda di build.
 
 ## Rute
 

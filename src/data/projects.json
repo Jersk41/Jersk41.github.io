@@ -1,15 +1,25 @@
 [
   {
     "id": "siap",
-    "name": "SIAP",
+    "name": "SIAP ecosystem",
     "group": "cmcentre",
     "technologies": [
       "Laravel",
+      "PHP",
       "PostgreSQL",
-      "Docker Swarm"
+      "Redis",
+      "Docker Swarm",
+      "GitLab CI",
+      "MinIO",
+      "OpenTelemetry"
     ],
     "repo": null,
-    "links": []
+    "links": [
+      {
+        "kind": "product",
+        "url": "https://siap.or.id"
+      }
+    ]
   },
   {
     "id": "disfo",
@@ -34,6 +44,32 @@
       "Baileys"
     ],
     "repo": null,
+    "links": [
+      {
+        "kind": "product",
+        "url": "https://wavy.cmcentre.my.id"
+      }
+    ]
+  },
+  {
+    "id": "pos",
+    "name": "POS",
+    "group": "cmcentre",
+    "technologies": [
+      "Laravel",
+      "PHP",
+      "MySQL",
+      "Redis",
+      "Docker",
+      "GitLab CI",
+      "Caddy",
+      "Gotenberg",
+      "S3"
+    ],
+    "repo": {
+      "url": null,
+      "status": "private"
+    },
     "links": []
   },
   {
@@ -46,13 +82,28 @@
       "OpenTelemetry"
     ],
     "repo": null,
-    "links": []
+    "links": [
+      {
+        "kind": "product",
+        "url": "https://psikotes.cmcentre.my.id"
+      }
+    ]
   },
   {
     "id": "observability-stack-demo",
     "name": "observability-stack-demo",
-    "group": "own",
-    "technologies": [],
+    "group": "other",
+    "technologies": [
+      "Grafana",
+      "Prometheus",
+      "Loki",
+      "Tempo",
+      "Grafana Alloy",
+      "Alertmanager",
+      "Traefik",
+      "OpenTelemetry",
+      "Docker Compose"
+    ],
     "repo": {
       "url": "https://github.com/Jersk41/observability-stack-demo",
       "status": "public"
@@ -62,8 +113,14 @@
   {
     "id": "docker-swarm-mcp",
     "name": "docker-swarm-mcp",
-    "group": "own",
-    "technologies": [],
+    "group": "other",
+    "technologies": [
+      "TypeScript",
+      "Node.js",
+      "MCP SDK",
+      "Dockerode",
+      "Docker Swarm"
+    ],
     "repo": {
       "url": null,
       "status": "private"
@@ -73,8 +130,14 @@
   {
     "id": "personal-hub",
     "name": "personal-hub",
-    "group": "own",
-    "technologies": [],
+    "group": "other",
+    "technologies": [
+      "TypeScript",
+      "Node.js",
+      "discord.js",
+      "SQLite",
+      "Vitest"
+    ],
     "repo": {
       "url": null,
       "status": "private"
@@ -85,10 +148,16 @@
     "id": "ai-discord-bot",
     "name": "ai-discord-bot",
     "group": "other",
-    "technologies": [],
+    "technologies": [
+      "TypeScript",
+      "discord.js",
+      "Hugging Face Inference API",
+      "Jest",
+      "GitHub Actions"
+    ],
     "repo": {
-      "url": null,
-      "status": "unknown"
+      "url": "https://github.com/Jersk41/ai-discord-bot",
+      "status": "public"
     },
     "links": []
   },
@@ -96,19 +165,31 @@
     "id": "podomoro",
     "name": "Podomoro",
     "group": "other",
-    "technologies": [],
+    "technologies": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Zustand"
+    ],
     "repo": {
-      "url": null,
-      "status": "unknown"
+      "url": "https://github.com/Jersk41/podomoro",
+      "status": "public"
     },
     "links": []
   },
   {
     "id": "grub-theme",
     "name": "GRUB-Theme",
-    "group": "oss",
-    "technologies": [],
-    "repo": null,
+    "group": "other",
+    "technologies": [
+      "GRUB",
+      "Shell"
+    ],
+    "repo": {
+      "url": "https://github.com/Jersk41/GRUB-Theme",
+      "status": "public"
+    },
     "links": []
   }
 ]

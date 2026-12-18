@@ -1,5 +1,22 @@
 [
-  { "id": "email", "text": "japarssidik820@gmail.com", "url": "mailto:japarssidik820@gmail.com" },
-  { "id": "github", "text": "Jersk41", "url": "https://github.com/Jersk41" },
-  { "id": "linkedin", "text": "japarssidik", "url": "https://linkedin.com/in/japarssidik" }
+  {
+    "id": "cv",
+    "text": "CV",
+    "url": "https://drive.google.com/file/d/1oQR8fb5mSAfHumKNGOl882Z47SZKSLez/view?usp=sharing"
+  },
+  {
+    "id": "github",
+    "text": "Jersk41",
+    "url": "https://github.com/Jersk41"
+  },
+  {
+    "id": "linkedin",
+    "text": "japarssidik",
+    "url": "https://linkedin.com/in/japarssidik"
+  },
+  {
+    "id": "email",
+    "text": "hello@japarsidik.my.id",
+    "url": "mailto:hello@japarsidik.my.id"
+  }
 ]

@@ -5,6 +5,7 @@ import { pagePath } from "../lib/routes";
 import { getCaseStudy, pickDoc } from "../content/caseStudies";
 import { Markdown } from "../components/Markdown";
 import { Pending } from "../components/Pending";
+import { SHOW_PENDING } from "../lib/pending";
 import { NotFound } from "./NotFound";
 
 export function CaseStudyPage() {
@@ -34,8 +35,9 @@ function Found({ slug }: { slug: string }) {
       <h1 className="mt-6 text-h2">
         {doc.title || <Pending hint={t("cases.hint.title")} />}
       </h1>
-      <p className="mt-2 font-mono text-label text-muted">{slug}</p>
-      <p className="mt-4 text-muted">{doc.summary || <Pending hint={t("cases.hint.summary")} />}</p>
+      {(doc.summary || SHOW_PENDING) && (
+        <p className="mt-4 text-muted">{doc.summary || <Pending hint={t("cases.hint.summary")} />}</p>
+      )}
       <div className="prose-cs">
         <Markdown>{doc.body}</Markdown>
       </div>

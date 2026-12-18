@@ -20,6 +20,7 @@ Satu warna aksen saja (biru). Sisanya netral. Warna semantik di bawah bukan akse
 | border | #232a33 | bingkai 1px semua panel |
 | text | #e6e9ee | teks utama |
 | text-muted | #8f99a8 | metadata, keterangan |
+| text-secondary | #b4bcc8 | kalimat produk di kartu |
 | accent | #6ea8fe | tautan, fokus, satu sorotan per layar |
 | ok | #4fb286 | status baik |
 | warn | #d9a441 | peringatan |
@@ -27,6 +28,8 @@ Satu warna aksen saja (biru). Sisanya netral. Warna semantik di bawah bukan akse
 
 Aturan:
 - Warna semantik (ok, warn, crit) hanya untuk status sungguhan, misalnya penanda "dipakai di produksi". Jangan untuk dekorasi.
+- Token crit dan warn dicadangkan untuk status; belum dipakai di antarmuka biasa.
+- Situs ini sengaja hanya gelap (tanpa tema terang).
 - Tidak ada gradien, tidak ada bayangan lebar, tidak ada glow.
 - Kontras teks terhadap latar minimal WCAG AA.
 
@@ -40,19 +43,26 @@ Aturan:
 ## Tata letak
 
 - Grid 8px. Lebar konten maksimal 960px. Kolom baca studi kasus 720px.
-- Jarak antar bagian besar (96px desktop, 64px ponsel). Ruang kosong adalah bagian dari desain.
+- Beranda dan Kontak: jarak antar bagian besar 96px di desktop dan 64px di ponsel. Ruang kosong adalah bagian dari desain.
+- Halaman dalam (Proyek, Studi kasus, Keahlian, Tentang) memakai satu irama: judul halaman ke kalimat pengantar 12px, pengantar (atau judul halaman bila tanpa pengantar) ke grup pertama 48px, judul grup ke kartu pertama 16px, antar grup 48px. Di ponsel jarak 48px menjadi 40px. Semua angka kelipatan 8, kecuali 12px antara judul halaman dan pengantar. Kelas `page-stack` mengatur jarak antar bagian di halaman ini.
+- Di halaman Tentang, judul bagian (Pengalaman) mengikuti irama yang sama: 48px dari paragraf di atasnya, 16px ke isi di bawahnya.
 - Dirancang mobile first. Semua halaman harus nyaman dibaca di layar ponsel sempit.
 
 ## Komponen
 
 - Panel: latar surface, bingkai border 1px, sudut 6px, tanpa bayangan. Judul panel berupa label mono kecil berwarna text-muted di bagian atas.
-- Baris proyek: nama, satu kalimat masalah, deretan penanda teknologi, tautan repo. Daftar vertikal, bukan kisi kartu bergambar ikon.
-- Baris proyek cmcentre memakai urutan: nama, satu kalimat tentang produk, peran, poin utama, penanda teknologi. Repo privat ditandai dan tanpa tautan.
+- Kartu proyek: satu panel per proyek, berisi nama, satu kalimat masalah, deretan penanda teknologi, tautan repo. Judul bagian (h2) ada di luar kartu, bukan di dalam panel. Daftar vertikal, bukan kisi kartu bergambar ikon. Proyek yang hanya perlu satu baris (mis. kontribusi kecil) memakai varian satu baris tanpa kartu penuh.
+- Kartu proyek cmcentre memakai urutan: nama, satu kalimat tentang produk, peran, poin utama, penanda teknologi. Hanya repo publik yang ditandai (badge Open source dan tautan repositori). Repo privat dan proyek kantor tidak diberi penanda.
+- Kartu proyek ringkas di beranda: hanya nama, periode, kalimat produk, dan tombol produk bila ada. Tanpa peran, poin, atau penanda teknologi. Isi lengkap hanya di halaman Proyek. Daftar proyek beranda disimpan di data (`homeFeatured`).
+- Kartu studi kasus: seluruh kartu adalah area klik lewat tautan judul yang diperluas (stretched link), satu tautan per kartu. Hover hanya mengubah warna, cincin fokus mengelilingi kartu.
+- Varian ringkas (`compact`) hanya di beranda: judul proyek ukuran isi bobot 600, periode mono, tautan produk berupa tautan biasa, bukan tombol. Kartu studi kasus punya ikon panah yang bergeser 4px saat hover dan fokus.
+- Judul bagian beranda (Studi kasus, Proyek, Kontak) memakai ukuran h2 (30px), bukan h3.
+- Tautan "Semua ..." di akhir bagian beranda memakai satu komponen yang sama, dengan ikon panah lucide di belakang teks.
 - Penanda teknologi: teks mono 13px dengan bingkai tipis, tanpa warna latar mencolok.
 - Ubin angka: angka besar bertipe mono, label kecil di bawahnya. Hanya untuk angka yang benar dan bisa dibuktikan. Jangan pernah mengarang angka.
 - Blok kode: latar surface, bingkai border, mono 13px, bisa digulir horizontal.
 - Diagram: dibingkai seperti panel, dengan keterangan mono di bawahnya.
-- Navigasi: satu baris teks di atas, tanpa hamburger di layar lebar, ringkas di ponsel.
+- Navigasi: satu baris teks di atas, tanpa hamburger di layar lebar. Di ponsel header dua baris: nama dan pemilih bahasa di baris pertama, navigasi di baris kedua. Urutan fokus keyboard mengikuti urutan desktop (nama, navigasi, bahasa).
 - Tautan: warna accent dengan garis bawah saat hover dan fokus.
 
 ## Ikon
@@ -102,4 +112,5 @@ Teks adalah bagian terpenting dari situs ini dan paling mudah terdengar seperti 
 - Hormati klaim yang disepakati: "merancang deployment", bukan "membangun cluster"; "memperluas fondasi observability", bukan "membangun dari nol".
 - Tanpa nama perusahaan klien, nama rekan, host, atau alamat IP.
 - Teks contoh atau pengisi tidak boleh dikirim ke produksi. Tandai dengan jelas saat masih penanda.
+- Penanda teks menunggu hanya tampil di mode pengembangan; build publik menyembunyikan bagian yang belum ada teksnya.
 - Kalimat yang tidak memuat detail yang hanya diketahui pelakunya belum selesai ditulis.

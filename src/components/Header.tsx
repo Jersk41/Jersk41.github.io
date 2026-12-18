@@ -12,18 +12,18 @@ export function Header() {
 
   return (
     <header className="border-b border-line">
-      <div className="page flex flex-wrap items-center justify-between gap-x-6 py-2">
-        <Link to={pagePath(lang, "home")} className="touch font-semibold text-fg hover:no-underline" aria-label={`${t("site.name")}, ${t("nav.home")}`}>
+      <div className="page grid grid-cols-[1fr_auto] items-center gap-x-6 py-2 md:flex md:flex-wrap md:justify-between">
+        <Link to={pagePath(lang, "home")} className="touch col-start-1 row-start-1 justify-self-start font-semibold text-fg hover:no-underline" aria-label={`${t("site.name")}, ${t("nav.home")}`}>
           {t("site.name")}
         </Link>
-        <nav aria-label={t("a11y.mainNav")} className="-mx-2 flex flex-wrap items-center">
+        <nav aria-label={t("a11y.mainNav")} className="col-span-2 row-start-2 -mx-2 flex flex-wrap items-center">
           {ITEMS.map((page) => (
             <NavLink key={page} to={pagePath(lang, page)} end={false} className={linkCls}>
               {t(`nav.${page}`)}
             </NavLink>
           ))}
         </nav>
-        <ul aria-label={t("a11y.language")} className="flex items-center font-mono text-label">
+        <ul aria-label={t("a11y.language")} className="col-start-2 row-start-1 flex items-center font-mono text-label">
           {LANGS.map((l) => (
             <li key={l}>
               <Link

@@ -1,12 +1,14 @@
 {
   "siap": {
-    "summary": "Platform administrasi sekolah: SDM, absensi, dan keuangan dengan satu akun login.",
+    "name": "Ekosistem SIAP",
+    "summary": "Kumpulan aplikasi Laravel untuk manajemen sekolah dalam satu platform multi-tenant: SIAPHub (single sign-on), SDM, Keuangan, dan Jurnal.",
     "role": "kontributor di semua modul; penanggung jawab multi-tenancy dan SSO.",
     "points": [
       "Registrasi dan provisioning tenant, database terpisah per tenant",
       "Perbaikan kebocoran state antar tenant di Laravel Octane",
       "Migrasi MySQL ke PostgreSQL di tiga aplikasi"
-    ]
+    ],
+    "period": "Agu 2025 sampai sekarang"
   },
   "disfo": {
     "summary": "Digital signage untuk ekosistem SIAP, sudah berjalan.",
@@ -15,7 +17,8 @@
       "Registrasi perangkat dengan kode sekali pakai, sesi bisa dicabut",
       "Endpoint ringkasan data dari SDM, absensi, dan keuangan",
       "CI, image, dan stack deploy sendiri"
-    ]
+    ],
+    "period": "Jul 2026 sampai Agu 2026"
   },
   "wavy-wabi": {
     "name": "Wavy dan Wabi",
@@ -24,7 +27,18 @@
     "points": [
       "Mesin alur balasan bercabang",
       "Inbox dan broadcast"
-    ]
+    ],
+    "period": "Jul 2026 sampai Des 2026"
+  },
+  "pos": {
+    "summary": "Aplikasi kasir dan manajemen stok multi-cabang: penjualan dengan scan barcode, transfer stok gudang ke cabang, kasbon, dan laporan.",
+    "role": "pengembang utama bersama tim CM Centre, di sisi backend, skema database, dan pipeline deploy.",
+    "points": [
+      "Penjualan multi-pembayaran, void, dan kasbon dengan cicilan",
+      "Permintaan stok dengan persetujuan dan transfer gudang ke cabang",
+      "CI/CD GitLab dengan scan image Trivy sampai production"
+    ],
+    "period": "Des 2025 sampai Okt 2026"
   },
   "psikotes": {
     "summary": "Platform tes psikologi online.",
@@ -32,24 +46,25 @@
     "points": [
       "Routing otomatis untuk domain tenant",
       "Instrumentasi OpenTelemetry"
-    ]
+    ],
+    "period": "Jun 2026 sampai Okt 2026"
   },
   "observability-stack-demo": {
-    "summary": null
+    "summary": "Stack observability yang berjalan lokal dengan Docker Compose. Layanan demo mengirim metrik, log, dan trace lewat OpenTelemetry, dan Grafana menampilkan ketiganya dengan tautan antar sinyal. Dua alert bisa dipicu sesuai permintaan. Versi generik dari stack yang dipakai di Docker Swarm."
   },
   "docker-swarm-mcp": {
-    "summary": null
+    "summary": "Server MCP read-only untuk memantau cluster Docker Swarm (service, task, node, container, log) dari Claude atau klien MCP lain, tanpa SSH ke manager node. Tidak ada tool deploy atau scale, variabel lingkungan sensitif disamarkan otomatis, dan akses memakai token bearer per anggota tim."
   },
   "personal-hub": {
-    "summary": null
+    "summary": "Bot Discord pribadi yang menangkap catatan, tautan, dan berkas dari satu channel ke Karakeep, menggolongkan tiap item, dan merangkum antrean tindak lanjut dalam digest harian. Kalau Karakeep tidak terjangkau, entri masuk antrean lokal di SQLite dan dikirim ulang. Dokumen yang layak diarsipkan ditinjau di area staging, lalu dipindahkan ke vault."
   },
   "ai-discord-bot": {
-    "summary": null
+    "summary": "Bot Discord yang menjawab pertanyaan lewat model bahasa Hugging Face dan membacakan teks di voice channel, dengan penyaring kata kasar sebelum teks dibacakan. Suara tersedia dalam Indonesia, Inggris, Sunda, dan Jawa."
   },
   "podomoro": {
-    "summary": null
+    "summary": "Aplikasi pomodoro untuk bekerja dengan asisten AI. Selain timer, ada catatan tujuan prompt dan daftar halusinasi AI yang pernah dijumpai, dan pengingat istirahat yang mengingatkan untuk meninjau diff dan memeriksa impor paket. Data tersimpan di browser, tanpa server atau akun."
   },
   "grub-theme": {
-    "summary": null
+    "summary": "Kumpulan tema GRUB bertema anime dan VTuber milik pengembang lain. Kontribusi: tema VTuber Airani Iofifteen, termasuk perbaikan ikon yang melar di layar 1920x1080 dan latar gambar yang buram."
   }
 }

@@ -2,13 +2,13 @@ import { ExternalLink as Icon } from "lucide-react";
 import type { ReactNode } from "react";
 import { useT } from "../i18n";
 
-export function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
+export function ExternalLink({ href, children, className = "touch gap-1.5" }: { href: string; children: ReactNode; className?: string }) {
   const t = useT();
   const external = /^https?:/.test(href);
   return (
     <a
       href={href}
-      className="touch gap-1.5"
+      className={className}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >
       <span>{children}</span>

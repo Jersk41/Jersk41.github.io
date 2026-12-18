@@ -31,7 +31,7 @@ export function LangSuggestion() {
   const dict = dictionaries[preferred];
 
   return (
-    <div className="border-b border-line bg-surface">
+    <aside aria-label={lookup(dict, "lang.suggestLabel")} className="border-b border-line bg-surface">
       <div className="page flex items-center justify-between gap-4 text-caption" lang={preferred}>
         <p>
           <Link to={switchLangPath(pathname, preferred)} hrefLang={preferred} className="touch">
@@ -54,6 +54,6 @@ export function LangSuggestion() {
           <X size={16} aria-hidden="true" />
         </button>
       </div>
-    </div>
+    </aside>
   );
 }
