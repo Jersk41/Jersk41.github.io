@@ -29,14 +29,11 @@
   "home": {
     "cases": "Studi kasus",
     "projects": "Proyek",
-    "contact": "Kontak",
     "allCases": "Semua studi kasus",
     "allProjects": "Semua proyek",
     "role": "Backend engineer",
     "location": "Bandung, Indonesia",
     "summary": "Merawat base image Docker dan cluster Swarm tempat aplikasi Laravel tim berjalan.",
-    "proof": { "1": "Docker Swarm 3 node", "2": "dari gejala ke perbaikan 10 sampai 30 menit", "3": "base image Docker yang rutin ditambal" },
-    "proofLabel": "Fakta utama",
     "links": "Tautan",
     "description": "Backend engineer di Bandung. Membuat aplikasi web dengan Laravel dan merawat base image Docker yang dipakai satu tim."
   },

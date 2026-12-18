@@ -14,6 +14,8 @@ export interface Project {
   repo: { url: string | null; status: RepoStatus } | null;
   /** Rendered as a single line instead of a full card. */
   compact?: boolean;
+  /** "minor" renders a compact card: no points, at most two technology tags. */
+  weight?: "minor";
   links: { kind: "demo" | "page" | "community" | "product"; url: string }[];
 }
 /** null or missing fields render a "text pending" marker. */

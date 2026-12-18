@@ -2,6 +2,13 @@
 
 Dokumen ini adalah acuan tampilan untuk agen dan manusia. Konten dan struktur halaman ada di dokumen terpisah. Kalau ada konflik antara dokumen ini dan selera sesaat, dokumen ini menang.
 
+## Target tampilan
+
+Tenang, padat informasi, bukan dekoratif. Satu warna aksen. Hierarki dibawa tipografi, bukan hiasan.
+Tidak ada elemen yang hanya mengisi ruang.
+Tema gelap dipertahankan karena pembaca adalah sesama engineer yang akrab dengan dasbor dan terminal.
+Bagian ini jadi acuan menilai mana keseragaman yang disengaja dan mana yang slop.
+
 ## Arah
 
 Minimalis, gelap, dan terasa seperti dasbor observability yang dirawat: padat informasi, tenang, tanpa hiasan. Pengunjung utamanya adalah perekrut teknis dan engineer yang membaca studi kasus. Tampilan harus membuat tulisan dan bukti kerja mudah dibaca, bukan memamerkan efek.
@@ -21,12 +28,13 @@ Satu warna aksen saja (biru). Sisanya netral. Warna semantik di bawah bukan akse
 | text | #e6e9ee | teks utama |
 | text-muted | #8f99a8 | metadata, keterangan |
 | text-secondary | #b4bcc8 | kalimat produk di kartu |
-| accent | #6ea8fe | tautan, fokus, satu sorotan per layar |
+| accent | #6ea8fe | tautan dalam teks berjalan, judul kartu yang bisa diklik, tombol utama, cincin fokus, warna saat hover |
 | ok | #4fb286 | status baik |
 | warn | #d9a441 | peringatan |
 | crit | #d9534f | kritis |
 
 Aturan:
+- Aksen dipakai bawaan hanya untuk tiga hal: tautan dalam teks berjalan, judul kartu yang bisa diklik, dan tombol utama (email di hero). Tautan dan tombol lain berwarna fg atau secondary, dan baru memakai aksen saat hover dan fokus.
 - Warna semantik (ok, warn, crit) hanya untuk status sungguhan, misalnya penanda "dipakai di produksi". Jangan untuk dekorasi.
 - Token crit dan warn dicadangkan untuk status; belum dipakai di antarmuka biasa.
 - Situs ini sengaja hanya gelap (tanpa tema terang).
@@ -35,7 +43,7 @@ Aturan:
 
 ## Tipografi
 
-- Teks: IBM Plex Sans. Metadata, label, angka, kode: IBM Plex Mono.
+- Teks: IBM Plex Sans. Metadata, label, angka, kode: IBM Plex Mono. Mono tidak dipakai untuk nama, tautan, navigasi, footer, atau nama keahlian.
 - Skala: 13 (label mono), 15 (keterangan), 17 (isi), 22, 30, 42 (judul beranda). Tinggi baris isi 1.65.
 - Judul bobot 600, tanpa huruf kapital semua kecuali label mono kecil.
 - Lebar kolom baca studi kasus maksimal 68 karakter.
@@ -51,19 +59,20 @@ Aturan:
 ## Komponen
 
 - Panel: latar surface, bingkai border 1px, sudut 6px, tanpa bayangan. Judul panel berupa label mono kecil berwarna text-muted di bagian atas.
-- Kartu proyek: satu panel per proyek, berisi nama, satu kalimat masalah, deretan penanda teknologi, tautan repo. Judul bagian (h2) ada di luar kartu, bukan di dalam panel. Daftar vertikal, bukan kisi kartu bergambar ikon. Proyek yang hanya perlu satu baris (mis. kontribusi kecil) memakai varian satu baris tanpa kartu penuh.
+- Kartu proyek: satu panel per proyek, berisi nama, satu kalimat masalah, deretan penanda teknologi, tautan repo. Judul bagian (h2) ada di luar kartu, bukan di dalam panel. Daftar vertikal, bukan kisi kartu bergambar ikon. Kontribusi kecil ditandai `"weight": "minor"` di data proyek dan tampil sebagai kartu ringkas: tanpa daftar poin, paling banyak dua penanda teknologi, tetap ada nama, periode, kalimat produk, peran, dan tombol produk.
 - Kartu proyek cmcentre memakai urutan: nama, satu kalimat tentang produk, peran, poin utama, penanda teknologi. Hanya repo publik yang ditandai (badge Open source dan tautan repositori). Repo privat dan proyek kantor tidak diberi penanda.
 - Kartu proyek ringkas di beranda: hanya nama, periode, kalimat produk, dan tombol produk bila ada. Tanpa peran, poin, atau penanda teknologi. Isi lengkap hanya di halaman Proyek. Daftar proyek beranda disimpan di data (`homeFeatured`).
-- Kartu studi kasus: seluruh kartu adalah area klik lewat tautan judul yang diperluas (stretched link), satu tautan per kartu. Hover hanya mengubah warna, cincin fokus mengelilingi kartu.
-- Varian ringkas (`compact`) hanya di beranda: judul proyek ukuran isi bobot 600, periode mono, tautan produk berupa tautan biasa, bukan tombol. Kartu studi kasus punya ikon panah yang bergeser 4px saat hover dan fokus.
-- Judul bagian beranda (Studi kasus, Proyek, Kontak) memakai ukuran h2 (30px), bukan h3.
+- Kartu studi kasus: seluruh kartu adalah area klik lewat tautan judul yang diperluas (stretched link), satu tautan per kartu. Satu-satunya petunjuk klik adalah ikon panah di kanan, yang bergeser 4px saat hover dan fokus. Tidak ada perubahan latar atau garis bawah judul. Judul tetap berwarna aksen, cincin fokus mengelilingi kartu.
+- Varian ringkas (`compact`) hanya di beranda: judul proyek ukuran isi bobot 600, periode mono, tautan produk berupa tautan biasa, bukan tombol.
+- Judul bagian beranda (Studi kasus, Proyek) memakai ukuran h2 (30px), bukan h3.
 - Tautan "Semua ..." di akhir bagian beranda memakai satu komponen yang sama, dengan ikon panah lucide di belakang teks.
 - Penanda teknologi: teks mono 13px dengan bingkai tipis, tanpa warna latar mencolok.
 - Ubin angka: angka besar bertipe mono, label kecil di bawahnya. Hanya untuk angka yang benar dan bisa dibuktikan. Jangan pernah mengarang angka.
 - Blok kode: latar surface, bingkai border, mono 13px, bisa digulir horizontal.
 - Diagram: dibingkai seperti panel, dengan keterangan mono di bawahnya.
 - Navigasi: satu baris teks di atas, tanpa hamburger di layar lebar. Di ponsel header dua baris: nama dan pemilih bahasa di baris pertama, navigasi di baris kedua. Urutan fokus keyboard mengikuti urutan desktop (nama, navigasi, bahasa).
-- Tautan: warna accent dengan garis bawah saat hover dan fokus.
+- Tautan dalam teks berjalan: warna accent. Tautan lain (daftar, footer, "Semua ...", "Dipakai di"): warna fg atau secondary tanpa garis bawah, lalu accent dengan garis bawah saat hover dan fokus.
+- Halaman Keahlian: satu blok per grup, nama keahlian berupa teks isi bobot 600 (bukan mono), baris "Dipakai di" berwarna muted di sebelahnya pada layar lebar.
 
 ## Ikon
 

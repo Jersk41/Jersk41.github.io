@@ -17,6 +17,9 @@ interface SkillItem {
   caseStudiesOnly?: boolean;
 }
 
+/** Links in the muted "used in" line: neutral by default so they stay distinguishable from the label, accent on hover and focus. */
+const evidenceLink = "text-fg hover:text-accent focus-visible:text-accent";
+
 export function Skills() {
   const lang = useLang();
   const t = useT();
@@ -43,7 +46,7 @@ export function Skills() {
 
       {skills.groups.map((g) => (
           <Panel key={g.id} title={t(`skills.group.${g.id}`)}>
-            <ul>
+            <dl>
               {(g.items as SkillItem[]).map((item) => {
                 const related = usedIn(item);
                 const cases = casesFor(item);
@@ -51,46 +54,44 @@ export function Skills() {
                   ...cases.map((cs) => {
                     const { doc, docLang } = pickDoc(cs, lang);
                     return (
-                      <Link key={cs.slug} className="underline underline-offset-4" lang={docLang} to={pagePath(lang, "caseStudy", cs.slug)}>
+                      <Link key={cs.slug} className={evidenceLink} lang={docLang} to={pagePath(lang, "caseStudy", cs.slug)}>
                         {doc.title}
                       </Link>
                     );
                   }),
                   ...related.map((p) => (
-                    <Link key={p.id} className="underline underline-offset-4" to={`${pagePath(lang, "projects")}#${p.id}`}>
+                    <Link key={p.id} className={evidenceLink} to={`${pagePath(lang, "projects")}#${p.id}`}>
                       {projectText(lang, p.id).name ?? p.name}
                     </Link>
                   )),
                 ];
-                if (evidence.length === 0 && !SHOW_PENDING) {
-                  return (
-                    <li key={item.name} className="border-t border-line py-3 first:border-t-0 first:pt-0 last:pb-0">
-                      <h3 className="font-mono text-body">{item.name}</h3>
-                    </li>
-                  );
-                }
+                const showUsedIn = evidence.length > 0 || SHOW_PENDING;
                 return (
-                  <li key={item.name} className="border-t border-line py-3 first:border-t-0 first:pt-0 last:pb-0">
-                    <h3 className="font-mono text-body">{item.name}</h3>
-                    <p className="mt-1 text-caption text-muted">
-                      {evidence.length > 0 ? (
-                        <>
-                          {t("skills.usedIn")}:{" "}
-                          {evidence.map((e, i) => (
-                            <span key={i}>
-                              {i > 0 && ", "}
-                              {e}
+                  <div key={item.name} className="border-t border-line py-2 first:border-t-0 first:pt-0 last:pb-0 md:grid md:grid-cols-[11rem_1fr] md:gap-x-6">
+                    <dt className="font-semibold">{item.name}</dt>
+                    {showUsedIn && (
+                      <dd className="flex flex-wrap text-caption text-muted md:pt-px">
+                        {evidence.length > 0 ? (
+                          <>
+                            <span className="mr-1">{t("skills.usedIn")}:</span>
+                            <span className="block min-w-0 flex-1 basis-48">
+                              {evidence.map((e, i) => (
+                                <span key={i}>
+                                  {i > 0 && ", "}
+                                  {e}
+                                </span>
+                              ))}
                             </span>
-                          ))}
-                        </>
-                      ) : (
-                        <Pending hint={t("skills.hint.evidence")} />
-                      )}
-                    </p>
-                  </li>
+                          </>
+                        ) : (
+                          <Pending hint={t("skills.hint.evidence")} />
+                        )}
+                      </dd>
+                    )}
+                  </div>
                 );
               })}
-            </ul>
+            </dl>
           </Panel>
         ))}
     </div>

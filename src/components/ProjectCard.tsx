@@ -73,7 +73,9 @@ export function ProjectCard({ project, variant = "full", compact: light }: { pro
     );
   }
 
-  const showTech = project.technologies.length > 0 || SHOW_PENDING;
+  const minor = project.weight === "minor";
+  const technologies = minor ? project.technologies.slice(0, 2) : project.technologies;
+  const showTech = technologies.length > 0 || SHOW_PENDING;
   const showLinks = (isPublic && repo.url) || project.links.length > 0;
 
   return (
@@ -97,7 +99,7 @@ export function ProjectCard({ project, variant = "full", compact: light }: { pro
           {t("projects.role")}: {text.role}
         </p>
       )}
-      {detailed && text.points && (
+      {detailed && !minor && text.points && (
         <ul className="mt-2 list-disc space-y-1 pl-5 text-caption">
           {text.points.map((p) => (
             <li key={p} className="measure">{p}</li>
@@ -105,9 +107,9 @@ export function ProjectCard({ project, variant = "full", compact: light }: { pro
         </ul>
       )}
       {showTech &&
-        (project.technologies.length > 0 ? (
+        (technologies.length > 0 ? (
           <ul className="mt-3 flex flex-wrap gap-2" aria-label={t("projects.technologies")}>
-            {project.technologies.map((tech) => (
+            {technologies.map((tech) => (
               <li key={tech} className="tag">
                 {tech}
               </li>
