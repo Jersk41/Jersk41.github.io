@@ -11,6 +11,9 @@
         },
         {
           "name": "Node.js"
+        },
+        {
+          "name": "TypeScript"
         }
       ]
     },
@@ -42,6 +45,9 @@
       "items": [
         {
           "name": "Docker Swarm"
+        },
+        {
+          "name": "Docker Compose"
         },
         {
           "name": "Traefik"
