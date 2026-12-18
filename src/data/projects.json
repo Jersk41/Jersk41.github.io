@@ -1,15 +1,25 @@
 [
   {
     "id": "siap",
-    "name": "SIAP",
+    "name": "SIAP ecosystem",
     "group": "cmcentre",
     "technologies": [
       "Laravel",
+      "PHP",
       "PostgreSQL",
-      "Docker Swarm"
+      "Redis",
+      "Docker Swarm",
+      "GitLab CI",
+      "MinIO",
+      "OpenTelemetry"
     ],
     "repo": null,
-    "links": []
+    "links": [
+      {
+        "kind": "product",
+        "url": "https://siap.or.id"
+      }
+    ]
   },
   {
     "id": "disfo",
@@ -34,6 +44,32 @@
       "Baileys"
     ],
     "repo": null,
+    "links": [
+      {
+        "kind": "product",
+        "url": "https://wavy.cmcentre.my.id"
+      }
+    ]
+  },
+  {
+    "id": "pos",
+    "name": "POS",
+    "group": "cmcentre",
+    "technologies": [
+      "Laravel",
+      "PHP",
+      "MySQL",
+      "Redis",
+      "Docker",
+      "GitLab CI",
+      "Caddy",
+      "Gotenberg",
+      "S3"
+    ],
+    "repo": {
+      "url": null,
+      "status": "private"
+    },
     "links": []
   },
   {
@@ -46,7 +82,12 @@
       "OpenTelemetry"
     ],
     "repo": null,
-    "links": []
+    "links": [
+      {
+        "kind": "product",
+        "url": "https://psikotes.cmcentre.my.id"
+      }
+    ]
   },
   {
     "id": "observability-stack-demo",

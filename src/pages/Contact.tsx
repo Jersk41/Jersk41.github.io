@@ -1,8 +1,6 @@
 import { useT } from "../i18n";
 import { usePageHead } from "../lib/usePageHead";
-import { Pending } from "../components/Pending";
 import { ContactLinks } from "../components/ContactLinks";
-import { SHOW_PENDING } from "../lib/pending";
 
 export function Contact() {
   const t = useT();
@@ -14,13 +12,9 @@ export function Contact() {
         <h1 id="page-title" className="text-h2">
           {t("contact.title")}
         </h1>
-        {SHOW_PENDING && (
-          <p className="mt-3 prose-cs">
-            <Pending hint={t("contact.hint.intro")} />
-          </p>
-        )}
+        <p className="mt-3 prose-cs">{t("contact.intro")}</p>
         <div className="mt-4">
-          <ContactLinks />
+          <ContactLinks only={["email", "linkedin", "github"]} />
         </div>
       </section>
     </div>

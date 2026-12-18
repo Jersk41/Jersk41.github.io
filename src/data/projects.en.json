@@ -1,12 +1,14 @@
 {
   "siap": {
-    "summary": "School administration platform: HR, attendance, and finance behind a single login.",
+    "name": "SIAP ecosystem",
+    "summary": "A set of Laravel applications for school management on one multi-tenant platform: SIAPHub (single sign-on), HR, Finance, and Journal.",
     "role": "contributor to every module; responsible for multi-tenancy and SSO.",
     "points": [
       "Tenant registration and provisioning, with a separate database per tenant",
       "Fixed state leaking between tenants under Laravel Octane",
       "Moved three applications from MySQL to PostgreSQL"
-    ]
+    ],
+    "period": "Aug 2025 to present"
   },
   "disfo": {
     "summary": "Digital signage for the SIAP ecosystem, running today.",
@@ -15,7 +17,8 @@
       "Device registration with one-time codes, revocable sessions",
       "Summary data endpoints in HR, attendance, and finance",
       "Own CI, image, and deploy stack"
-    ]
+    ],
+    "period": "Jul 2026 to Aug 2026"
   },
   "wavy-wabi": {
     "name": "Wavy and Wabi",
@@ -24,7 +27,18 @@
     "points": [
       "Branching reply-flow engine",
       "Inbox and broadcasts"
-    ]
+    ],
+    "period": "Jul 2026 to Dec 2026"
+  },
+  "pos": {
+    "summary": "A multi-branch point-of-sale and stock management app: barcode-scan sales, warehouse-to-branch stock transfers, customer credit (kasbon), and reports.",
+    "role": "lead developer with the CM Centre team, on the backend, database schema, and deploy pipeline.",
+    "points": [
+      "Sales with multiple payment methods, voids, and installment credit",
+      "Stock requests with approval and warehouse-to-branch transfers",
+      "GitLab CI/CD with Trivy image scanning through production"
+    ],
+    "period": "Dec 2025 to Oct 2026"
   },
   "psikotes": {
     "summary": "Online psychological testing platform.",
@@ -32,7 +46,8 @@
     "points": [
       "Automatic routing for tenant domains",
       "OpenTelemetry instrumentation"
-    ]
+    ],
+    "period": "Jun 2026 to Oct 2026"
   },
   "observability-stack-demo": {
     "summary": "An observability stack that runs locally with Docker Compose. A demo service sends metrics, logs, and traces over OpenTelemetry, and Grafana shows all three with links between the signals. Two alerts can be triggered on demand. A generic version of the stack used on Docker Swarm."

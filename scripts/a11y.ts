@@ -38,6 +38,18 @@ try {
   if (!sm.includes("https://japarsidik.my.id/id/projects/") || sm.includes("github.io")) fail("sitemap.xml missing routes or has wrong domain");
   if (!(await (await fetch(base + "/robots.txt")).text()).includes("https://japarsidik.my.id/sitemap.xml")) fail("robots.txt does not point at the sitemap");
   const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined, args: ["--no-sandbox"] });
+  // Header is at most two rows on a phone: name and language on the first, nav on the second.
+  for (const hp of ["/", "/id/"]) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "en-US" });
+    const page = await ctx.newPage();
+    await page.goto(base + hp, { waitUntil: "networkidle" });
+    const top = (sel: string) => page.locator(sel).first().evaluate((e) => e.getBoundingClientRect().top);
+    const nameTop = await top("header > div > a");
+    const navTop = await top("header nav");
+    const langTop = await top("header ul");
+    if (!(navTop > nameTop + 8) || Math.abs(langTop - nameTop) > 4) fail(`mobile header on ${hp} is not two rows (name ${nameTop}, lang ${langTop}, nav ${navTop})`);
+    await ctx.close();
+  }
   for (const viewport of [{ width: 360, height: 740 }, { width: 1280, height: 800 }]) {
     const ctx = await browser.newContext({ viewport, locale: "en-US" });
     const page = await ctx.newPage();
@@ -92,7 +104,38 @@ try {
     }
     const badges = await page.locator("main li.panel .tag", { hasText: "Open source" }).count();
     if (badges !== 4) fail(`expected 4 Open source badges, found ${badges}`);
-    if ((await page.locator("main li.panel[id]").count()) !== 10) fail("project cards must be one panel with an id each");
+    if ((await page.locator("main li.panel[id]").count()) !== 11) fail("project cards must be one panel with an id each");
+
+    // Product buttons: SIAP, Wavy and Wabi, Psikotes on projects; only SIAP on home (disfo and pos have none). New tab, safe rel
+    const wantProd: Record<string, string[]> = {
+      "/projects/": ["siap", "wavy-wabi", "psikotes"],
+      "/": ["siap"],
+    };
+    for (const path of ["/projects/", "/"]) {
+      await page.goto(base + path, { waitUntil: "networkidle" });
+      const prod = await page.locator("main a[data-product-link]").evaluateAll((els) =>
+        els.map((e) => [e.closest("li.panel")?.id, e.getAttribute("target"), e.getAttribute("rel")].join(" ")),
+      );
+      const want = wantProd[path].map((id) => `${id} _blank noopener noreferrer`);
+      if (prod.join("|") !== want.join("|")) fail(`product buttons on ${path}: ${prod.join("|")}`);
+    }
+
+    // "View product" accessible names are unique on /projects
+    await page.goto(base + "/projects/", { waitUntil: "networkidle" });
+    const prodNames = await page.locator("main a[data-product-link]").evaluateAll((els) => els.map((e) => (e.textContent ?? "").replace(/\s+/g, " ").trim()));
+    if (new Set(prodNames).size !== prodNames.length || prodNames.length === 0) fail(`product button names not unique: ${prodNames.join(" | ")}`);
+
+    // Home: exactly three compact project cards, no tech tags; closing contact section with a mailto link
+    for (const hp of ["/", "/id/"]) {
+      await page.goto(base + hp, { waitUntil: "networkidle" });
+      const ids = await page.locator("section[aria-labelledby=home-projects] li.panel").evaluateAll((els) => els.map((e) => e.id));
+      if (ids.join() !== "siap,disfo,pos") fail(`home project cards on ${hp} @${viewport.width}: ${ids.join()}`);
+      if ((await page.locator("section[aria-labelledby=home-projects] .tag").count()) !== 0) fail(`home shows tech tags on ${hp} @${viewport.width}`);
+      const last = page.locator("main section").last();
+      if ((await last.locator("h2").count()) !== 1 || (await last.getAttribute("aria-labelledby")) !== "home-contact") fail(`home closing section missing on ${hp} @${viewport.width}`);
+      if ((await last.locator('a[href^="mailto:"]').count()) !== 1) fail(`home closing section has no email link on ${hp} @${viewport.width}`);
+    }
+    await page.goto(base + "/projects/", { waitUntil: "networkidle" });
 
     // Skills link to project cards by anchor, and every anchor exists
     await page.goto(base + "/skills/", { waitUntil: "networkidle" });
@@ -102,7 +145,7 @@ try {
 
     // Case study order on the projects page: cmcentre first
     const order = await page.locator("main h3").allTextContents();
-    if (order.slice(0, 4).join("|") !== "SIAP|Disfo|Wavy and Wabi|Psikotes") fail(`cmcentre order wrong: ${order.slice(0, 4).join("|")}`);
+    if (order.slice(0, 5).join("|") !== "SIAP ecosystem|Disfo|Wavy and Wabi|POS|Psikotes") fail(`cmcentre order wrong: ${order.slice(0, 5).join("|")}`);
 
     // Keyboard focus is visible on first tab stop
     await page.goto(base + "/", { waitUntil: "networkidle" });

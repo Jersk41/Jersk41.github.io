@@ -1,6 +1,6 @@
-Saya Japar, backend developer di Bandung. Sejak November 2025 saya bekerja di CV Cicalengka Multimedia (CM Centre) pada ekosistem SIAP, Disfo, Wavy dan Wabi, dan hosting RDM, dalam tim developer tiga orang. Saya juga mengajar RPL di SMKS Al-Falah Nagreg.
+Saya Japar, backend developer di Bandung. Sejak November 2025 saya bekerja di CV Cicalengka Multimedia (CM Centre) pada ekosistem SIAP, Disfo, Wavy dan Wabi, dan hosting RDM. Saya juga mengajar RPL di SMKS Al-Falah Nagreg.
 
-Pekerjaan yang paling sering saya pegang: multi-tenancy, migrasi database, observability, dan infrastruktur Docker Swarm dengan Traefik, PostgreSQL, Redis, dan MinIO. Deployment lewat GitLab CI/CD.
+Pekerjaan yang paling sering saya pegang: multi-tenancy, migrasi database, observability, dan infrastruktur Docker Swarm dengan Traefik, PostgreSQL, Redis, dan MinIO. Deployment lewat GitLab CI/CD. Di CM Centre saya bekerja dalam tim tiga developer, jadi satu orang memegang beberapa lapisan sekaligus: aplikasi, database, dan infrastruktur.
 
 Saya menulis kode dengan asisten AI dan memeriksa hasilnya sebelum digabung. Podomoro, aplikasi pribadi saya, mencatat prompt dan halusinasi yang saya temui.
 

@@ -34,20 +34,14 @@ export function Skills() {
     caseStudies.filter((cs) => skill.caseStudies?.includes(cs.slug) && getCaseStudy(cs.slug));
 
   return (
-    <div className="stack-section">
+    <div className="page-stack">
       <section aria-labelledby="page-title">
         <h1 id="page-title" className="text-h2">
           {t("skills.title")}
         </h1>
-        {SHOW_PENDING && (
-          <p className="mt-3 prose-cs">
-            <Pending hint={t("skills.hint.intro")} />
-          </p>
-        )}
       </section>
 
-      <div className="space-y-6">
-        {skills.groups.map((g) => (
+      {skills.groups.map((g) => (
           <Panel key={g.id} title={t(`skills.group.${g.id}`)}>
             <ul>
               {(g.items as SkillItem[]).map((item) => {
@@ -99,7 +93,6 @@ export function Skills() {
             </ul>
           </Panel>
         ))}
-      </div>
     </div>
   );
 }

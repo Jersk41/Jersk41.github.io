@@ -15,6 +15,7 @@
   --color-line: #232a33;
   --color-fg: #e6e9ee;
   --color-muted: #8f99a8;
+  --color-secondary: #b4bcc8;
   --color-accent: #6ea8fe;
   --color-ok: #4fb286;
   --color-warn: #d9a441;
@@ -88,12 +89,22 @@
   .page {
     @apply mx-auto w-full max-w-page px-4 sm:px-6;
   }
+  /* Home and Contact: large section spacing. */
   .stack-section > * + * {
     margin-top: 64px;
   }
   @media (min-width: 768px) {
     .stack-section > * + * {
       margin-top: 96px;
+    }
+  }
+  /* Inner pages (Projects, Case studies, Skills, About): header, then groups, 40px phone / 48px desktop apart. */
+  .page-stack > * + * {
+    margin-top: 40px;
+  }
+  @media (min-width: 768px) {
+    .page-stack > * + * {
+      margin-top: 48px;
     }
   }
   .panel {
@@ -106,7 +117,7 @@
     @apply inline-block rounded-panel border border-line px-2 py-0.5 font-mono text-label text-fg;
   }
   .btn-link {
-    @apply inline-flex min-h-11 items-center gap-1.5 rounded-panel border border-line px-4 text-caption text-accent;
+    @apply inline-flex min-h-11 items-center gap-1.5 rounded-panel border border-muted px-4 text-caption text-accent;
     transition: color 150ms, opacity 150ms, background-color 150ms;
   }
   .btn-link:hover {
@@ -119,6 +130,20 @@
     border-radius: var(--radius-panel);
     text-decoration: none;
   }
+  /* Secondary action (product site): filled, no border, neutral text; distinct from the outlined repo button. */
+  .btn-secondary {
+    @apply inline-flex min-h-11 items-center gap-1.5 rounded-panel border border-muted bg-raised px-4 text-caption text-fg;
+    transition: color 150ms, opacity 150ms, background-color 150ms;
+  }
+  .btn-secondary:hover {
+    @apply text-accent;
+    text-decoration: none;
+  }
+  .btn-secondary:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    text-decoration: none;
+  }
   .pending {
     @apply inline-block rounded-panel border border-dashed border-muted px-2 py-0.5 font-mono text-label font-normal text-muted;
   }
@@ -129,6 +154,39 @@
   .prose-cs {
     max-width: min(68ch, 100%);
   }
+  .measure {
+    max-width: min(68ch, 100%);
+    text-wrap: pretty;
+  }
+  .prose-cs p,
+  .prose-cs li {
+    text-wrap: pretty;
+  }
+  /* Whole card is the click target: the title link stretches over the card. */
+  .panel-link {
+    transition: background-color 150ms;
+  }
+  .panel-link:hover {
+    @apply bg-raised;
+  }
+  .panel-link:hover .card-link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .card-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-panel);
+  }
+  .card-link:focus-visible {
+    outline: none;
+    text-decoration: underline;
+  }
+  .card-link:focus-visible::after {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
   .prose-cs p a,
   .prose-cs li a {
     text-decoration: underline;
@@ -136,6 +194,19 @@
   }
   .prose-cs h2 {
     @apply mt-10 mb-3 text-h3;
+  }
+  /* About: page-level rhythm, same steps as .page-stack. */
+  .prose-page > :first-child {
+    margin-top: 0;
+  }
+  .prose-page h2 {
+    margin-top: 40px;
+    margin-bottom: 16px;
+  }
+  @media (min-width: 768px) {
+    .prose-page h2 {
+      margin-top: 48px;
+    }
   }
   .prose-cs p,
   .prose-cs ul,

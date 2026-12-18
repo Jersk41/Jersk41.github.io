@@ -1,6 +1,6 @@
 ---
 title: Observability Stack for Services on Docker Swarm
-summary: 
+summary: Connected metrics, logs, and traces for several applications on a three-node Swarm cluster, bringing time from symptom to fix to typically 10 to 30 minutes. The main obstacle was OpenTelemetry delta metrics that Prometheus dropped without any error.
 order: 1
 ---
 

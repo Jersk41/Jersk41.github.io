@@ -47,7 +47,7 @@ function pageTitle(lang: "en" | "id", page: string, slug?: string): string {
 
 const routes = allRoutes([...slugs].sort());
 for (const r of routes) {
-  const html = render(r.lang, pageTitle(r.lang, r.page, r.slug), headToHtml(buildHead(r.lang, r.path, pageTitle(r.lang, r.page, r.slug))));
+  const html = render(r.lang, pageTitle(r.lang, r.page, r.slug), headToHtml(buildHead(r.lang, r.path, pageTitle(r.lang, r.page, r.slug), r.page === "home" ? dict[r.lang].home.description : undefined)));
   const out = r.path === "/" ? join(dist, "index.html") : join(dist, r.path, "index.html");
   mkdirSync(join(out, ".."), { recursive: true });
   writeFileSync(out, html);

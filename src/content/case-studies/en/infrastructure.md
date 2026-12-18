@@ -1,6 +1,6 @@
 ---
 title: Three-node Docker Swarm infrastructure
-summary: 
+summary: Core deployment of a multi-tenant SaaS platform on a three-node Docker Swarm cluster: Traefik, PostgreSQL, MinIO, and GitLab CI. The story: deciding which applications go through PgBouncer after the first rollout crashed a production application.
 order: 2
 ---
 

@@ -20,7 +20,8 @@
   "lang": {
     "en": "English",
     "id": "Bahasa Indonesia",
-    "suggest": "This site is also available in English."
+    "suggest": "This site is also available in English.",
+    "suggestLabel": "Language suggestion"
   },
   "pending": {
     "prefix": "Text pending"
@@ -33,13 +34,15 @@
     "allProjects": "All projects",
     "role": "Backend engineer",
     "location": "Bandung, Indonesia",
-    "summary": "Multi-tenancy, database migration, observability, and Docker Swarm infrastructure for a school SaaS platform.",
-    "links": "Links"
+    "summary": "Runs the Docker base image and Swarm cluster the team's Laravel apps ship on.",
+    "proof": { "1": "3-node Docker Swarm", "2": "symptom to fix in 10 to 30 min", "3": "patched Docker base image" },
+    "proofLabel": "Key facts",
+    "links": "Links",
+    "description": "Backend engineer in Bandung. Builds web applications with Laravel and maintains a Docker base image used across a team."
   },
   "cases": {
     "title": "Case studies",
     "hint": {
-      "intro": "case studies introduction",
       "title": "case study title",
       "summary": "case study summary"
     },
@@ -51,7 +54,6 @@
     "title": "Projects",
     "other": "Other projects",
     "hint": {
-      "intro": "projects introduction",
       "summary": "one-sentence summary",
       "tech": "technologies"
     },
@@ -60,18 +62,19 @@
     "link": {
       "demo": "Demo",
       "page": "Page",
-      "community": "Community server"
+      "community": "Community server",
+      "product": "View product"
     },
     "cmcentre": "CM Centre",
     "role": "Role",
     "badge": {
       "openSource": "Open source"
-    }
+    },
+    "intro": "Code for CM Centre projects and some personal repositories is not published. Open projects are marked Open source and link to their repository."
   },
   "skills": {
     "title": "Skills",
     "hint": {
-      "intro": "skills introduction",
       "evidence": "evidence"
     },
     "usedIn": "Used in",
@@ -85,15 +88,14 @@
   },
   "contact": {
     "title": "Contact",
-    "hint": {
-      "intro": "contact introduction"
-    },
+    "hint": {},
     "method": {
       "email": "Email",
       "github": "GitHub",
       "linkedin": "LinkedIn",
       "cv": "CV"
-    }
+    },
+    "intro": "If you'd like to collaborate, feel free to reach out by email."
   },
   "notFound": {
     "title": "Page not found",

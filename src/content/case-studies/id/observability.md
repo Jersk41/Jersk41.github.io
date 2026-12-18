@@ -1,6 +1,6 @@
 ---
 title: Observability Stack untuk Layanan di Docker Swarm
-summary: 
+summary: Metrik, log, dan trace yang saling terhubung untuk beberapa aplikasi di cluster Swarm tiga node, sehingga dari gejala sampai perbaikan umumnya 10 sampai 30 menit. Kendala utamanya metrik delta OpenTelemetry yang hilang tanpa pesan error di Prometheus.
 order: 1
 ---
 

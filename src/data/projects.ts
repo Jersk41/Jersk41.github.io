@@ -14,7 +14,7 @@ export interface Project {
   repo: { url: string | null; status: RepoStatus } | null;
   /** Rendered as a single line instead of a full card. */
   compact?: boolean;
-  links: { kind: "demo" | "page" | "community"; url: string }[];
+  links: { kind: "demo" | "page" | "community" | "product"; url: string }[];
 }
 /** null or missing fields render a "text pending" marker. */
 export interface ProjectText {
@@ -22,9 +22,13 @@ export interface ProjectText {
   summary?: string | null;
   role?: string | null;
   points?: string[] | null;
+  /** Years active, e.g. "2025 to present". */
+  period?: string;
 }
 
 export const projects = base as Project[];
 const texts = { en, id } as Record<Lang, Record<string, ProjectText>>;
 export const projectText = (lang: Lang, id: string): ProjectText => texts[lang][id] ?? {};
 export const byGroup = (...g: ProjectGroup[]) => projects.filter((p) => g.includes(p.group));
+/** Projects shown on the home page, in this order, as compact summary cards. */
+export const homeFeatured = ["siap", "disfo", "pos"];

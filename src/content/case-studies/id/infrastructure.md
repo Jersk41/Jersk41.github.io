@@ -1,6 +1,6 @@
 ---
 title: Infrastruktur Docker Swarm tiga node
-summary: 
+summary: Deployment inti platform SaaS multi-tenant di cluster Docker Swarm tiga node: Traefik, PostgreSQL, MinIO, dan GitLab CI. Intinya, memilih aplikasi mana yang lewat PgBouncer setelah pemasangan pertama membuat satu aplikasi produksi crash.
 order: 2
 ---
 

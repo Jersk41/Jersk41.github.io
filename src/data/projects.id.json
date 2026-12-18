@@ -1,12 +1,14 @@
 {
   "siap": {
-    "summary": "Platform administrasi sekolah: SDM, absensi, dan keuangan dengan satu akun login.",
+    "name": "Ekosistem SIAP",
+    "summary": "Kumpulan aplikasi Laravel untuk manajemen sekolah dalam satu platform multi-tenant: SIAPHub (single sign-on), SDM, Keuangan, dan Jurnal.",
     "role": "kontributor di semua modul; penanggung jawab multi-tenancy dan SSO.",
     "points": [
       "Registrasi dan provisioning tenant, database terpisah per tenant",
       "Perbaikan kebocoran state antar tenant di Laravel Octane",
       "Migrasi MySQL ke PostgreSQL di tiga aplikasi"
-    ]
+    ],
+    "period": "Agu 2025 sampai sekarang"
   },
   "disfo": {
     "summary": "Digital signage untuk ekosistem SIAP, sudah berjalan.",
@@ -15,7 +17,8 @@
       "Registrasi perangkat dengan kode sekali pakai, sesi bisa dicabut",
       "Endpoint ringkasan data dari SDM, absensi, dan keuangan",
       "CI, image, dan stack deploy sendiri"
-    ]
+    ],
+    "period": "Jul 2026 sampai Agu 2026"
   },
   "wavy-wabi": {
     "name": "Wavy dan Wabi",
@@ -24,7 +27,18 @@
     "points": [
       "Mesin alur balasan bercabang",
       "Inbox dan broadcast"
-    ]
+    ],
+    "period": "Jul 2026 sampai Des 2026"
+  },
+  "pos": {
+    "summary": "Aplikasi kasir dan manajemen stok multi-cabang: penjualan dengan scan barcode, transfer stok gudang ke cabang, kasbon, dan laporan.",
+    "role": "pengembang utama bersama tim CM Centre, di sisi backend, skema database, dan pipeline deploy.",
+    "points": [
+      "Penjualan multi-pembayaran, void, dan kasbon dengan cicilan",
+      "Permintaan stok dengan persetujuan dan transfer gudang ke cabang",
+      "CI/CD GitLab dengan scan image Trivy sampai production"
+    ],
+    "period": "Des 2025 sampai Okt 2026"
   },
   "psikotes": {
     "summary": "Platform tes psikologi online.",
@@ -32,7 +46,8 @@
     "points": [
       "Routing otomatis untuk domain tenant",
       "Instrumentasi OpenTelemetry"
-    ]
+    ],
+    "period": "Jun 2026 sampai Okt 2026"
   },
   "observability-stack-demo": {
     "summary": "Stack observability yang berjalan lokal dengan Docker Compose. Layanan demo mengirim metrik, log, dan trace lewat OpenTelemetry, dan Grafana menampilkan ketiganya dengan tautan antar sinyal. Dua alert bisa dipicu sesuai permintaan. Versi generik dari stack yang dipakai di Docker Swarm."

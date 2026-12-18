@@ -11,12 +11,12 @@ export function About() {
   const t = useT();
   usePageHead(`${t("about.title")} - ${t("site.name")}`);
   return (
-    <div className="stack-section">
+    <div className="page-stack">
       <section aria-labelledby="page-title" className="max-w-prose">
         <h1 id="page-title" className="text-h2">
           {t("about.title")}
         </h1>
-        <div className="prose-cs">
+        <div className="prose-cs prose-page mt-3">
           <Markdown>{docs[lang]}</Markdown>
         </div>
       </section>
