@@ -17,6 +17,8 @@ const server = spawn("node", ["scripts/serve-dist.mjs"], { env: { ...process.env
 const failures: string[] = [];
 const pending: string[] = [];
 const fail = (m: string) => failures.push(m);
+// Public build: no pending markers allowed. EXPECT_PENDING=1 is for a VITE_SHOW_PENDING=1 build; it only collects them.
+const expectPending = process.env.EXPECT_PENDING === "1";
 
 async function waitUp() {
   for (let i = 0; i < 50; i++) {
@@ -57,7 +59,7 @@ try {
       if (hreflangs.join() !== "en,id,x-default") fail(`${tag}: hreflang set is ${hreflangs.join()}`);
       if ((await page.locator('link[rel="canonical"]').count()) !== 1) fail(`${tag}: need exactly one canonical`);
       const pend = await page.locator("[data-pending]").allTextContents();
-      if (pend.length === 0 && r.page !== "contact") fail(`${tag}: no pending marker found`);
+      if (!expectPending && pend.length > 0) fail(`${tag}: ${pend.length} pending marker(s) in the public build`);
       if (viewport.width === 1280) pending.push(...pend.map((x) => `${r.path} ${x}`));
       if (await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) fail(`${tag}: horizontal overflow`);
 
@@ -83,12 +85,20 @@ try {
     await page.waitForURL(/\/id\/projects\/?$/);
     await page.waitForFunction(() => document.documentElement.lang === "id", null, { timeout: 5000 }).catch(() => fail(`language switch did not set lang=id @${viewport.width}`));
 
-    // Private repos: marker shown, never a link
+    // Whitelist: only public repos have a link and a badge; private ones show nothing
     await page.goto(base + "/projects/", { waitUntil: "networkidle" });
-    if ((await page.locator("[data-repo-private]").count()) < 2) fail("private repo marker missing");
     for (const name of ["docker-swarm-mcp", "personal-hub"]) {
       if ((await page.locator(`a[href*="${name}"]`).count()) !== 0) fail(`link to private repo ${name} is active`);
     }
+    const badges = await page.locator("main li.panel .tag", { hasText: "Open source" }).count();
+    if (badges !== 4) fail(`expected 4 Open source badges, found ${badges}`);
+    if ((await page.locator("main li.panel[id]").count()) !== 10) fail("project cards must be one panel with an id each");
+
+    // Skills link to project cards by anchor, and every anchor exists
+    await page.goto(base + "/skills/", { waitUntil: "networkidle" });
+    const anchors = await page.locator('main a[href*="/projects/#"]').evaluateAll((els) => els.map((e) => (e as HTMLAnchorElement).hash.slice(1)));
+    await page.goto(base + "/projects/", { waitUntil: "networkidle" });
+    for (const a of new Set(anchors)) if ((await page.locator(`#${a}`).count()) !== 1) fail(`skills link to missing project anchor #${a}`);
 
     // Case study order on the projects page: cmcentre first
     const order = await page.locator("main h3").allTextContents();
@@ -120,5 +130,5 @@ if (failures.length) {
   console.error(failures.join("\n"));
   process.exit(1);
 }
-if (process.env.PENDING_OUT) await Bun.write(process.env.PENDING_OUT, pending.join("\n"));
+if (expectPending && process.env.PENDING_OUT) await Bun.write(process.env.PENDING_OUT, pending.join("\n"));
 console.log(`a11y: ${routes.length} routes x 2 viewports ok`);

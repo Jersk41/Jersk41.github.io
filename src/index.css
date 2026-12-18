@@ -115,6 +115,11 @@
   .prose-cs {
     max-width: min(68ch, 100%);
   }
+  .prose-cs p a,
+  .prose-cs li a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
   .prose-cs h2 {
     @apply mt-10 mb-3 text-h3;
   }

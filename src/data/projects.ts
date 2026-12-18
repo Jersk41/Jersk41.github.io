@@ -3,7 +3,7 @@ import en from "./projects.en.json";
 import id from "./projects.id.json";
 import type { Lang } from "../lib/routes";
 
-export type ProjectGroup = "cmcentre" | "own" | "other" | "oss";
+export type ProjectGroup = "cmcentre" | "other";
 export type RepoStatus = "public" | "private" | "unknown";
 export interface Project {
   id: string;
@@ -12,6 +12,8 @@ export interface Project {
   technologies: string[];
   /** null = no repository line is shown at all. */
   repo: { url: string | null; status: RepoStatus } | null;
+  /** Rendered as a single line instead of a full card. */
+  compact?: boolean;
   links: { kind: "demo" | "page" | "community"; url: string }[];
 }
 /** null or missing fields render a "text pending" marker. */

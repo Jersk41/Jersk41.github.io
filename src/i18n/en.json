@@ -31,10 +31,10 @@
     "contact": "Contact",
     "allCases": "All case studies",
     "allProjects": "All projects",
-    "hint": {
-      "role": "role line",
-      "summary": "profile summary"
-    }
+    "role": "Backend engineer",
+    "location": "Bandung, Indonesia",
+    "summary": "Multi-tenancy, database migration, observability, and Docker Swarm infrastructure for a school SaaS platform.",
+    "links": "Links"
   },
   "cases": {
     "title": "Case studies",
@@ -45,19 +45,15 @@
     },
     "untitled": "Case study (title pending)",
     "fallback": "This case study is not available in English yet. Showing the Indonesian version.",
-    "back": "All case studies",
-    "slug": "Slug"
+    "back": "All case studies"
   },
   "projects": {
     "title": "Projects",
-    "other": "Other projects and open source",
-    "oss": "Open source contributions",
+    "other": "Other projects",
     "hint": {
       "intro": "projects introduction",
-      "otherIntro": "other projects introduction",
       "summary": "one-sentence summary",
-      "tech": "technologies",
-      "repoStatus": "public or private"
+      "tech": "technologies"
     },
     "repo": "Repository",
     "technologies": "Technologies",
@@ -66,11 +62,11 @@
       "page": "Page",
       "community": "Community server"
     },
-    "cmcentre": "cmcentre",
-    "own": "Repositories",
+    "cmcentre": "CM Centre",
     "role": "Role",
-    "repoPrivate": "Private repository",
-    "repoUnknown": "Repository status"
+    "badge": {
+      "openSource": "Open source"
+    }
   },
   "skills": {
     "title": "Skills",
@@ -85,8 +81,7 @@
       "platform": "Platform and infrastructure",
       "observability": "Observability",
       "integrations": "Integrations"
-    },
-    "seeCase": "Case study"
+    }
   },
   "contact": {
     "title": "Contact",
@@ -96,7 +91,8 @@
     "method": {
       "email": "Email",
       "github": "GitHub",
-      "linkedin": "LinkedIn"
+      "linkedin": "LinkedIn",
+      "cv": "CV"
     }
   },
   "notFound": {

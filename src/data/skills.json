@@ -18,7 +18,12 @@
       "id": "data",
       "items": [
         {
-          "name": "PostgreSQL"
+          "name": "PostgreSQL",
+          "projects": [
+            "siap",
+            "psikotes",
+            "wavy-wabi"
+          ]
         },
         {
           "name": "Redis"
@@ -36,11 +41,19 @@
         },
         {
           "name": "Ansible",
-          "caseStudy": "infrastructure"
+          "caseStudies": [
+            "infrastructure"
+          ]
         },
         {
           "name": "MinIO",
-          "caseStudy": "infrastructure"
+          "projects": [
+            "siap",
+            "psikotes"
+          ],
+          "caseStudies": [
+            "infrastructure"
+          ]
         }
       ]
     },
@@ -48,7 +61,15 @@
       "id": "observability",
       "items": [
         {
-          "name": "OpenTelemetry"
+          "name": "OpenTelemetry",
+          "projects": [
+            "siap",
+            "disfo",
+            "psikotes"
+          ],
+          "caseStudies": [
+            "observability"
+          ]
         }
       ]
     },

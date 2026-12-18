@@ -31,10 +31,10 @@
     "contact": "Kontak",
     "allCases": "Semua studi kasus",
     "allProjects": "Semua proyek",
-    "hint": {
-      "role": "baris peran",
-      "summary": "ringkasan profil"
-    }
+    "role": "Backend engineer",
+    "location": "Bandung, Indonesia",
+    "summary": "Multi-tenancy, migrasi database, observability, dan infrastruktur Docker Swarm untuk platform SaaS sekolah.",
+    "links": "Tautan"
   },
   "cases": {
     "title": "Studi kasus",
@@ -45,19 +45,15 @@
     },
     "untitled": "Studi kasus (judul menunggu)",
     "fallback": "Studi kasus ini belum tersedia dalam Bahasa Indonesia. Menampilkan versi bahasa Inggris.",
-    "back": "Semua studi kasus",
-    "slug": "Slug"
+    "back": "Semua studi kasus"
   },
   "projects": {
     "title": "Proyek",
-    "other": "Proyek lain dan open source",
-    "oss": "Kontribusi open source",
+    "other": "Proyek lain",
     "hint": {
       "intro": "pengantar proyek",
-      "otherIntro": "pengantar proyek lain",
       "summary": "ringkasan satu kalimat",
-      "tech": "teknologi",
-      "repoStatus": "publik atau privat"
+      "tech": "teknologi"
     },
     "repo": "Repositori",
     "technologies": "Teknologi",
@@ -66,11 +62,11 @@
       "page": "Halaman",
       "community": "Server komunitas"
     },
-    "cmcentre": "cmcentre",
-    "own": "Repositori",
+    "cmcentre": "CM Centre",
     "role": "Peran",
-    "repoPrivate": "Repositori privat",
-    "repoUnknown": "Status repositori"
+    "badge": {
+      "openSource": "Open source"
+    }
   },
   "skills": {
     "title": "Keahlian",
@@ -85,8 +81,7 @@
       "platform": "Platform dan infrastruktur",
       "observability": "Observability",
       "integrations": "Integrasi"
-    },
-    "seeCase": "Studi kasus"
+    }
   },
   "contact": {
     "title": "Kontak",
@@ -96,7 +91,8 @@
     "method": {
       "email": "Email",
       "github": "GitHub",
-      "linkedin": "LinkedIn"
+      "linkedin": "LinkedIn",
+      "cv": "CV"
     }
   },
   "notFound": {

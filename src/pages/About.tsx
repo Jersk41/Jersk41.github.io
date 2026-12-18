@@ -12,7 +12,7 @@ export function About() {
   usePageHead(`${t("about.title")} - ${t("site.name")}`);
   return (
     <div className="stack-section">
-      <section aria-labelledby="page-title" className="mx-auto max-w-prose">
+      <section aria-labelledby="page-title" className="max-w-prose">
         <h1 id="page-title" className="text-h2">
           {t("about.title")}
         </h1>

@@ -51,7 +51,7 @@
   {
     "id": "observability-stack-demo",
     "name": "observability-stack-demo",
-    "group": "own",
+    "group": "other",
     "technologies": [],
     "repo": {
       "url": "https://github.com/Jersk41/observability-stack-demo",
@@ -62,7 +62,7 @@
   {
     "id": "docker-swarm-mcp",
     "name": "docker-swarm-mcp",
-    "group": "own",
+    "group": "other",
     "technologies": [],
     "repo": {
       "url": null,
@@ -73,7 +73,7 @@
   {
     "id": "personal-hub",
     "name": "personal-hub",
-    "group": "own",
+    "group": "other",
     "technologies": [],
     "repo": {
       "url": null,
@@ -87,8 +87,8 @@
     "group": "other",
     "technologies": [],
     "repo": {
-      "url": null,
-      "status": "unknown"
+      "url": "https://github.com/Jersk41/ai-discord-bot",
+      "status": "public"
     },
     "links": []
   },
@@ -98,17 +98,21 @@
     "group": "other",
     "technologies": [],
     "repo": {
-      "url": null,
-      "status": "unknown"
+      "url": "https://github.com/Jersk41/podomoro",
+      "status": "public"
     },
     "links": []
   },
   {
     "id": "grub-theme",
     "name": "GRUB-Theme",
-    "group": "oss",
+    "group": "other",
     "technologies": [],
-    "repo": null,
-    "links": []
+    "repo": {
+      "url": "https://github.com/Jersk41/GRUB-Theme",
+      "status": "public"
+    },
+    "links": [],
+    "compact": true
   }
 ]
